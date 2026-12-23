@@ -1,8 +1,9 @@
+import type { KeyResult } from '@/core/exercises/keyPractice';
 import type { KeyMode, KeySignature } from '@/core/music';
 
 import type { KeyQuestion } from './generator';
-import type { KeyExerciseMode, KeyResult } from './progress';
-import { STEPS } from './progress';
+import type { KeyExerciseMode } from './modes';
+import { STEPS } from './modes';
 
 /** Wrong answers to the same key after which the right one is revealed. */
 export const REVEAL_AFTER_WRONG_ANSWERS = 2;

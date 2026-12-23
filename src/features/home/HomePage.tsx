@@ -10,6 +10,7 @@ import styles from './HomePage.module.css';
 const EXERCISES = [
   { path: PATHS.noteReading, symbol: '♪', text: t.noteReading },
   { path: PATHS.keySignature, symbol: '♯♭', text: t.keySignature },
+  { path: PATHS.signatureWriting, symbol: '♯♯', text: t.signatureWriting },
 ] as const;
 
 /** The first screen: one card per exercise. */

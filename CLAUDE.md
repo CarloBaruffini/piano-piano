@@ -5,10 +5,11 @@ Working agreements for Claude Code (and humans) in this repository.
 ## Project
 
 Piano Piano is a web app of short exercises for piano students, installable as a PWA: note
-reading (random notes on a staff to play on a keyboard) and key signatures (name the key).
-Static site, no backend, deployed to GitHub Pages. Read [docs/architecture.md](docs/architecture.md) before
-changing structure, and the relevant page in [docs/features/](docs/features/) before
-changing behaviour. Future work is in [docs/roadmap.md](docs/roadmap.md).
+reading (random notes on a staff to play on a keyboard) and key signatures (name the key, or
+write the signature of a key). Static site, no backend, deployed to GitHub Pages. Read
+[docs/architecture.md](docs/architecture.md) before changing structure, and the relevant page
+in [docs/features/](docs/features/) before changing behaviour. Future work is in
+[docs/roadmap.md](docs/roadmap.md).
 
 Languages: **UI in Italian**, **code, comments and docs in English**. The owner speaks
 Italian: talk to them in Italian. Use the English music terms from
@@ -53,7 +54,7 @@ Also run `pnpm test:e2e` when UI behaviour changes.
   randomness.
 - Components: Testing Library, testing behaviour (roles, labels), not markup details.
 - End-to-end tests live in `e2e/`. The staff exposes the expected answer as
-  `data-current-pitch-class` on `[data-testid="staff"]` (note reading) or `data-signature` on
+  `data-current-pitch-class` on `[data-testid="staff"]` (note reading) or `data-accidentals` on
   `[data-testid="key-signature"]` so tests can give the right answer.
 - Audio analysis is tested with synthetic signals (`src/test/signals.ts`) in unit tests, and with
   Chromium's fake microphone in the `microphone` Playwright project (`e2e/fakeMicrophone.ts`).

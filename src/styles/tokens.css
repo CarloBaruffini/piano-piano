@@ -34,7 +34,8 @@
   --shadow: 0 1px 2px rgb(40 30 10 / 0.06), 0 8px 24px rgb(40 30 10 / 0.06);
 
   --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  /* Fraunces has no ♯ and ♭: they come from the fonts of the body text. */
+  --font-display: 'Fraunces Variable', 'Inter Variable', system-ui, serif;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;

@@ -1,30 +1,34 @@
-import { Suspense, lazy, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { ExerciseLayout } from '@/components/ExerciseLayout';
-import { FeedbackLine } from '@/components/FeedbackLine';
 import type { KeyMark } from '@/components/KeyPicker';
 import { KeyPicker } from '@/components/KeyPicker';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { signaturesInRange, summarizeKey } from '@/core/exercises/keyPractice';
 import type { KeySessionState, KeySignatureOptions } from '@/core/exercises/keySignature';
-import { currentKeyMode, isKeyRevealed } from '@/core/exercises/keySignature';
+import {
+  KEY_EXERCISE_MODES,
+  currentKeyMode,
+  fastQuestionMs,
+  isKeyRevealed,
+} from '@/core/exercises/keySignature';
 import type { KeySignature } from '@/core/music';
+import { signatureAccidentals } from '@/core/music';
+import { KeyStats, PracticeSettings, PracticeStaff } from '@/features/keyPractice';
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
 import { t } from '@/i18n';
 
 import { feedbackFor } from './feedback';
-import styles from './KeySignaturePage.module.css';
-import { KeySignatureSettings } from './KeySignatureSettings';
 import { useKeyProgressStore } from './progressStore';
-import { SignatureStats } from './SignatureStats';
 import { useKeySignatureSession } from './useKeySignatureSession';
 
-// VexFlow and its embedded music font are large: load them in their own chunk while the
-// rest of the page renders.
-const KeySignatureView = lazy(() =>
-  import('@/notation').then((module) => ({ default: module.KeySignatureView })),
-);
+const modeOptions = KEY_EXERCISE_MODES.map((value) => ({
+  value,
+  label: t.keySignature.modes[value],
+}));
 
 function optionsOf(settings: Settings): KeySignatureOptions {
   return {
@@ -43,6 +47,12 @@ function marksFor(state: KeySessionState): Partial<Record<KeySignature, KeyMark>
   };
 }
 
+/** `2♯`, `3♭` or `0`: the signature without its key, which would be the answer. */
+function shortName(signature: KeySignature): string {
+  if (signature === 0) return '0';
+  return `${Math.abs(signature)}${signature > 0 ? '♯' : '♭'}`;
+}
+
 /** The key-signature exercise: settings, signature, feedback, keys to pick and statistics. */
 export function KeySignaturePage() {
   const settings = useSettingsStore(useShallow(({ update, ...current }): Settings => current));
@@ -53,6 +63,7 @@ export function KeySignaturePage() {
   const options = useMemo(() => optionsOf(settings), [settings]);
   const { state, ask, answer } = useKeySignatureSession(options);
   const { signature, clef } = state.question;
+  const accidentals = useMemo(() => signatureAccidentals(signature), [signature]);
   const mode = currentKeyMode(state);
 
   const changeSettings = (patch: Partial<Settings>) => {
@@ -67,35 +78,54 @@ export function KeySignaturePage() {
       subtitle={t.keySignature.subtitle}
       back={{ to: PATHS.home, label: t.home.back }}
     >
-      <KeySignatureSettings settings={settings} onChange={changeSettings} />
+      <PracticeSettings
+        mode={
+          <SegmentedControl
+            label={t.keyPractice.mode}
+            options={modeOptions}
+            value={settings.keyMode}
+            onChange={(keyMode) => {
+              changeSettings({ keyMode });
+            }}
+          />
+        }
+        maxAccidentals={settings.maxSignatureAccidentals}
+        onMaxAccidentalsChange={(maxSignatureAccidentals) => {
+          changeSettings({ maxSignatureAccidentals });
+        }}
+        settings={settings}
+        onChange={changeSettings}
+      />
 
-      <Suspense fallback={<div className={styles.staffPlaceholder} />}>
-        <KeySignatureView
-          clef={clef}
-          signature={signature}
-          label={t.keySignature.staffLabel(clef, signature)}
-        />
-      </Suspense>
-
-      <div className={styles.feedbackSlot}>
-        <FeedbackLine feedback={feedbackFor(state, settings.naming)} />
-      </div>
+      <PracticeStaff
+        clef={clef}
+        accidentals={accidentals}
+        label={t.keySignature.staffLabel(clef, signature)}
+        feedback={feedbackFor(state, settings.naming)}
+      />
 
       <KeyPicker
         label={t.keySignature.answers[mode]}
         mode={mode}
         naming={settings.naming}
-        keyName={(tonic) => t.keySignature.keyName(tonic, mode)}
+        keyName={(tonic) => t.keyPractice.keyName(tonic, mode)}
         marks={marksFor(state)}
         onPick={answer}
       />
 
-      <SignatureStats
-        mode={settings.keyMode}
-        maxAccidentals={settings.maxSignatureAccidentals}
-        progress={progress}
+      <KeyStats
+        title={t.keySignature.stats}
+        groups={[
+          {
+            name: t.keySignature.modes[settings.keyMode],
+            items: signaturesInRange(settings.maxSignatureAccidentals).map((item) => ({
+              label: shortName(item),
+              summary: summarizeKey(progress[item], fastQuestionMs(settings.keyMode)),
+            })),
+          },
+        ]}
         onReset={() => {
-          resetProgress(settings.keyMode);
+          resetProgress([settings.keyMode]);
         }}
       />
     </ExerciseLayout>

@@ -1,0 +1,13 @@
+.grid {
+  composes: grid from '../KeyPicker/KeyPicker.module.css';
+}
+
+.key {
+  composes: key from '../KeyPicker/KeyPicker.module.css';
+}
+
+.key[aria-pressed='true']:not([data-mark]) {
+  color: var(--accent);
+  background: var(--staff-cursor);
+  border-color: var(--accent);
+}

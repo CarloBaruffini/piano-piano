@@ -1,4 +1,6 @@
-import type { KeyExerciseMode, SignatureClef } from '@/core/exercises/keySignature';
+import type { SignatureClef } from '@/core/exercises/keyPractice';
+import type { KeyExerciseMode } from '@/core/exercises/keySignature';
+import type { WritingMode } from '@/core/exercises/signatureWriting';
 import type { Clef, KeyMode, KeySignature, LedgerLines, NamingSystem } from '@/core/music';
 
 /** All UI strings. Add a sibling file with the same shape to translate the app. */
@@ -18,22 +20,11 @@ export const it = {
     title: 'Tonalità',
     subtitle: 'Che tonalità indica l’armatura di chiave?',
     description: 'Riconosci la tonalità a colpo d’occhio dall’armatura di chiave.',
-    mode: 'Modalità',
-    moreSettings: 'Altre impostazioni',
     modes: {
       major: 'Maggiore',
       relative: 'Relative',
       minor: 'Minore',
     } satisfies Record<KeyExerciseMode, string>,
-    maxAccidentals: 'Alterazioni max',
-    clefs: {
-      treble: 'Violino',
-      bass: 'Basso',
-      both: 'Entrambe',
-    } satisfies Record<SignatureClef, string>,
-    /** Name of a key from its tonic, e.g. "Re maggiore". */
-    keyName: (tonic: string, mode: KeyMode) =>
-      `${tonic} ${mode === 'major' ? 'maggiore' : 'minore'}`,
     answers: {
       major: 'Tonalità maggiori',
       minor: 'Tonalità minori',
@@ -75,13 +66,68 @@ export const it = {
     },
     minorExplained: (majorTonic: string, key: string) =>
       `Tre semitoni sotto ${majorTonic} c’è ${key}.`,
-    progress: {
-      title: 'Statistiche per armatura',
+    stats: 'Statistiche per armatura',
+  },
+  /** Shared by the exercises about keys. */
+  keyPractice: {
+    mode: 'Modalità',
+    moreSettings: 'Altre impostazioni',
+    maxAccidentals: 'Alterazioni max',
+    clefs: {
+      treble: 'Violino',
+      bass: 'Basso',
+      both: 'Entrambe',
+    } satisfies Record<SignatureClef, string>,
+    /** Name of a key from its tonic, e.g. "Re maggiore". */
+    keyName: (tonic: string, mode: KeyMode) =>
+      `${tonic} ${mode === 'major' ? 'maggiore' : 'minore'}`,
+    stats: {
       legend: 'Ultime 5 risposte: tempo medio e risposte giuste al primo colpo.',
       automatic: '✓ = automatica: sempre giusta e veloce.',
       reset: 'Azzera statistiche',
       empty: '—',
     },
+  },
+  signatureWriting: {
+    title: 'Armatura di chiave',
+    subtitle: 'Che alterazioni ha la tonalità, e in che ordine?',
+    description: 'Scrivi le alterazioni di una tonalità nell’ordine giusto.',
+    modes: {
+      major: 'Maggiori',
+      minor: 'Minori',
+      both: 'Entrambe',
+    } satisfies Record<WritingMode, string>,
+    keys: 'Alterazioni',
+    confirm: 'Conferma',
+    clear: 'Svuota',
+    staffLabel: (clef: Clef, accidentals: string) =>
+      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${accidentals}`,
+    none: 'nessuna alterazione',
+    ask: 'Inserisci le alterazioni in ordine, poi conferma.',
+    solved: (key: string, accidentals: string) => `✓ ${key}: ${accidentals}`,
+    /** What to look at after the first mistake, without giving the signature away. */
+    mistakes: {
+      mixed: '✗ Un’armatura ha solo diesis o solo bemolli, mai insieme.',
+      needsSharps: (key: string) => `✗ ${key} ha i diesis, non i bemolli.`,
+      needsFlats: (key: string) => `✗ ${key} ha i bemolli, non i diesis.`,
+      sharpOrder: (position: number, entered: string, first: string) =>
+        `✗ ${entered} non è il ${position}º diesis: partono da ${first} e salgono di quinta in quinta.`,
+      flatOrder: (position: number, entered: string, first: string) =>
+        `✗ ${entered} non è il ${position}º bemolle: partono da ${first} e scendono di quinta in quinta.`,
+      count: (rule: string) => `✗ Il numero di alterazioni non è giusto. ${rule}`,
+    },
+    countRule: {
+      none: 'Quale tonalità maggiore usa solo i tasti bianchi?',
+      sharps: 'L’ultimo diesis è un semitono sotto la tonica.',
+      oneFlat: 'È la tonalità con i bemolli da ricordare a memoria.',
+      flats: 'Il penultimo bemolle è la tonica.',
+      minor: (tonic: string) => `Parti dalla relativa maggiore, tre semitoni sopra ${tonic}.`,
+    },
+    revealedMajor: (key: string, accidentals: string) => `${key}: ${accidentals}.`,
+    revealedMinor: (key: string, relative: string, accidentals: string) =>
+      `${key} ha l’armatura di ${relative}: ${accidentals}.`,
+    stats: 'Statistiche per tonalità',
+    statGroups: { major: 'Maggiori', minor: 'Minori' } satisfies Record<KeyMode, string>,
   },
   settings: {
     label: 'Impostazioni',

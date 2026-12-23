@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import type { KeyProgress } from '@/core/exercises/keyPractice';
+import { signaturesInRange } from '@/core/exercises/keyPractice';
 import type { KeySignature } from '@/core/music';
 import { createSeededRandom } from '@/core/random';
 
 import type { KeySignatureOptions } from './generator';
-import { pickQuestion, signaturesInRange } from './generator';
-import type { KeyProgress } from './progress';
+import { pickQuestion } from './generator';
 
 const options: KeySignatureOptions = { mode: 'major', maxAccidentals: 3, clef: 'both' };
 
@@ -20,13 +21,6 @@ function askMany(overrides: Partial<KeySignatureOptions>, progress: KeyProgress 
   }
   return questions;
 }
-
-describe('signaturesInRange', () => {
-  it('includes sharps, flats and the empty signature', () => {
-    expect(signaturesInRange(3)).toEqual([-3, -2, -1, 0, 1, 2, 3]);
-    expect(signaturesInRange(7)).toHaveLength(15);
-  });
-});
 
 describe('pickQuestion', () => {
   it('asks every signature in range and no other', () => {

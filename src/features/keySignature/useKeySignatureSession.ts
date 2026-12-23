@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useReducer } from 'react';
 
 import type { KeySignatureOptions } from '@/core/exercises/keySignature';
-import { createKeySession, keySessionReducer, pickQuestion } from '@/core/exercises/keySignature';
+import {
+  createKeySession,
+  fastQuestionMs,
+  keySessionReducer,
+  pickQuestion,
+} from '@/core/exercises/keySignature';
 import type { KeySignature } from '@/core/music';
 import { defaultRandom } from '@/core/random';
+import { useNextQuestion } from '@/features/keyPractice';
 
 import { useKeyProgressStore } from './progressStore';
-
-/** Pause on a solved question before the next one, in milliseconds. */
-export const NEXT_QUESTION_DELAY_MS = 800;
-/** Longer pause after a mistake, to look at the signature and its key together. */
-export const NEXT_QUESTION_AFTER_MISTAKE_MS = 1800;
 
 function nextQuestion(options: KeySignatureOptions, previous?: KeySignature) {
   const { progress } = useKeyProgressStore.getState();
@@ -43,21 +44,10 @@ export function useKeySignatureSession(options: KeySignatureOptions) {
   );
 
   useEffect(() => {
-    if (result) record(mode, signature, result);
+    if (result) record(mode, signature, result, fastQuestionMs(mode));
   }, [result, mode, signature, record]);
 
-  useEffect(() => {
-    if (!result) return;
-    const timer = setTimeout(
-      () => {
-        ask();
-      },
-      result.firstTry ? NEXT_QUESTION_DELAY_MS : NEXT_QUESTION_AFTER_MISTAKE_MS,
-    );
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [result, ask]);
+  useNextQuestion(result, ask);
 
   const answer = useCallback((picked: KeySignature) => {
     dispatch({ type: 'answer', signature: picked, at: performance.now() });

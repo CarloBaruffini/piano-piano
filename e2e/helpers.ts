@@ -43,3 +43,20 @@ export async function playPitchClass(page: Page, pitchClass: number, hasTouch: b
     await page.keyboard.press(KEY_CODES[pitchClass] ?? 'KeyA');
   }
 }
+
+/** Keys from seven flats to seven sharps. */
+const MAJOR = 'Do♭ Sol♭ Re♭ La♭ Mi♭ Si♭ Fa Do Sol Re La Mi Si Fa♯ Do♯'.split(' ');
+const MINOR = 'La♭ Mi♭ Si♭ Fa Do Sol Re La Mi Si Fa♯ Do♯ Sol♯ Re♯ La♯'.split(' ');
+
+/** Names of the keys of a signature: the number of sharps, or of flats when negative. */
+export const majorOf = (signature: number) => `${MAJOR[signature + 7] ?? ''} maggiore`;
+export const minorOf = (signature: number) => `${MINOR[signature + 7] ?? ''} minore`;
+
+export const keySignatureStaff = (page: Page): Locator => page.getByTestId('key-signature');
+
+/** The signature drawn on the staff, exposed for tests as a list such as `F# C#`. */
+export async function currentSignature(page: Page): Promise<number> {
+  const accidentals = (await keySignatureStaff(page).getAttribute('data-accidentals')) ?? '';
+  const count = accidentals === '' ? 0 : accidentals.split(' ').length;
+  return accidentals.includes('b') ? -count : count;
+}

@@ -1,21 +1,15 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { feedback } from './helpers';
+import {
+  currentSignature,
+  feedback,
+  keySignatureStaff as staff,
+  majorOf,
+  minorOf,
+} from './helpers';
 
-/** Keys from seven flats to seven sharps; the staff exposes the signature as `data-signature`. */
-const MAJOR = 'Do♭ Sol♭ Re♭ La♭ Mi♭ Si♭ Fa Do Sol Re La Mi Si Fa♯ Do♯'.split(' ');
-const MINOR = 'La♭ Mi♭ Si♭ Fa Do Sol Re La Mi Si Fa♯ Do♯ Sol♯ Re♯ La♯'.split(' ');
-
-const staff = (page: Page) => page.getByTestId('key-signature');
 const pick = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
-
-async function currentSignature(page: Page): Promise<number> {
-  return Number(await staff(page).getAttribute('data-signature'));
-}
-
-const majorOf = (signature: number) => `${MAJOR[signature + 7] ?? ''} maggiore`;
-const minorOf = (signature: number) => `${MINOR[signature + 7] ?? ''} minore`;
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./#/tonalita');
@@ -27,9 +21,9 @@ test('recognises major keys and keeps the results after a reload', async ({ page
     const signature = await currentSignature(page);
     await pick(page, majorOf(signature));
     await expect(feedback(page)).toHaveText(`✓ ${majorOf(signature)}`);
-    // The next question is never the same signature.
-    await expect(staff(page)).not.toHaveAttribute('data-signature', String(signature));
     await expect(feedback(page)).toHaveText('Qual è la tonalità maggiore?');
+    // The next question is never the same signature.
+    expect(await currentSignature(page)).not.toBe(signature);
   }
 
   const results = page.getByRole('region', { name: 'Statistiche per armatura' });

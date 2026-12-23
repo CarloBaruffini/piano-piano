@@ -14,6 +14,8 @@ describe('sanitizeSettings', () => {
         keyMode: 'relative',
         maxSignatureAccidentals: 5,
         signatureClef: 'bass',
+        writingMode: 'both',
+        maxWrittenAccidentals: 7,
       }),
     ).toEqual({
       clef: 'alto',
@@ -24,6 +26,8 @@ describe('sanitizeSettings', () => {
       keyMode: 'relative',
       maxSignatureAccidentals: 5,
       signatureClef: 'bass',
+      writingMode: 'both',
+      maxWrittenAccidentals: 7,
     });
   });
 
@@ -37,6 +41,8 @@ describe('sanitizeSettings', () => {
         keyMode: 'dorian',
         maxSignatureAccidentals: 4,
         signatureClef: 'alto',
+        writingMode: 'relative',
+        maxWrittenAccidentals: 2,
         foo: 1,
       }),
     ).toEqual({});

@@ -11,7 +11,8 @@ src/
   core/         Pure TypeScript: music theory and exercise rules. No React, DOM, audio or VexFlow.
     music/        Pitch, pitch classes, MIDI, clefs and staff ranges, key signatures, note naming
                   (solfège / letters)
-    exercises/    One folder per exercise type (generator, session reducer, statistics)
+    exercises/    One folder per exercise type (generator, session reducer, statistics), plus
+                  keyPractice/: results, weights and options shared by the exercises about keys
     random.ts     Injectable random source (seedable in tests)
   audio/        Web Audio: AudioEngine (one shared AudioContext), the synthesized piano voice and
                 the microphone capture
@@ -22,11 +23,13 @@ src/
   components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, SegmentedControl…
   features/     Screens and their hooks; wire core + input + audio + notation + stores together
     home/         The home page: one card per exercise
-    keySignature/ The key-signature exercise page and its persisted results
+    keyPractice/  Results store, statistics, settings and staff shared by the exercises about keys
+    keySignature/ The key-signature exercise page
     microphone/   useMicrophoneInput hook and status panel, reusable by any exercise
     navigation/   Address of each screen
     noteReading/  The note-reading exercise page
     settings/     Persisted user settings (Zustand store)
+    signatureWriting/  The signature-writing exercise page
     storage/      Moves saved data when a `localStorage` key is renamed
   i18n/         UI strings (Italian), kept out of components
   app/          Router, providers and top-level layout
@@ -54,16 +57,17 @@ inside a module folder. Each module exposes its public API through an `index.ts`
 
 ## Screens
 
-| Address          | Screen                                                                  |
-| ---------------- | ----------------------------------------------------------------------- |
-| `#/`             | Home page: choose an exercise                                           |
-| `#/lettura-note` | Note reading ([features/note-reading.md](features/note-reading.md))     |
-| `#/tonalita`     | Key signatures ([features/key-signature.md](features/key-signature.md)) |
+| Address          | Screen                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| `#/`             | Home page: choose an exercise                                                      |
+| `#/lettura-note` | Note reading ([features/note-reading.md](features/note-reading.md))                |
+| `#/tonalita`     | Key signatures ([features/key-signature.md](features/key-signature.md))            |
+| `#/armatura`     | Signature writing ([features/signature-writing.md](features/signature-writing.md)) |
 
 ## Data flow of an exercise
 
-Note reading, as an example. The key-signature exercise has the same shape with buttons as its input
-and no audio; its hook also records each result, which weighs on the choice of the next question.
+Note reading, as an example. The exercises about keys have the same shape with buttons as their input
+and no audio; their hooks also record each result, which weighs on the choice of the next question.
 
 ```mermaid
 sequenceDiagram
@@ -118,14 +122,16 @@ Details and thresholds: [features/microphone-input.md](features/microphone-input
 
 ## State
 
-| State                                    | Where                                              | Persisted                                     |
-| ---------------------------------------- | -------------------------------------------------- | --------------------------------------------- |
-| Settings of every exercise               | `features/settings/settingsStore.ts` (Zustand)     | `localStorage` key `piano-piano:settings`     |
-| Records (best streak)                    | `features/noteReading/recordsStore.ts` (Zustand)   | `localStorage` key `piano-piano:records`      |
-| Latest results of each key signature     | `features/keySignature/progressStore.ts` (Zustand) | `localStorage` key `piano-piano:key-progress` |
-| Current key-signature question           | `useReducer` in `useKeySignatureSession`           | No                                            |
-| Current round, statistics of the session | `useReducer` in `useNoteReadingSession`            | No                                            |
-| Open microphone, what it hears           | `useMicrophoneInput`                               | No                                            |
+| State                                    | Where                                                  | Persisted                                         |
+| ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| Settings of every exercise               | `features/settings/settingsStore.ts` (Zustand)         | `localStorage` key `piano-piano:settings`         |
+| Records (best streak)                    | `features/noteReading/recordsStore.ts` (Zustand)       | `localStorage` key `piano-piano:records`          |
+| Latest results of each key signature     | `features/keySignature/progressStore.ts` (Zustand)     | `localStorage` key `piano-piano:key-progress`     |
+| Latest results of each written key       | `features/signatureWriting/progressStore.ts` (Zustand) | `localStorage` key `piano-piano:writing-progress` |
+| Current key-signature question           | `useReducer` in `useKeySignatureSession`               | No                                                |
+| Current key and what is written of it    | `useReducer` in `useSignatureWritingSession`           | No                                                |
+| Current round, statistics of the session | `useReducer` in `useNoteReadingSession`                | No                                                |
+| Open microphone, what it hears           | `useMicrophoneInput`                                   | No                                                |
 
 Persisted stores declare a `version`; bump it and add a `migrate` function when a field is
 renamed, removed or changes type. A new field with a default needs neither: the sanitizing

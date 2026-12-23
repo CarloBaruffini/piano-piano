@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { KeyQuestion } from './generator';
-import type { KeyExerciseMode } from './progress';
+import type { KeyExerciseMode } from './modes';
 import type { KeySessionAction, KeySessionState } from './session';
 import { createKeySession, currentKeyMode, isKeyRevealed, keySessionReducer } from './session';
 

@@ -1,14 +1,10 @@
 import type { Feedback } from '@/components/FeedbackLine';
 import type { KeySessionState } from '@/core/exercises/keySignature';
 import { currentKeyMode } from '@/core/exercises/keySignature';
-import type { KeyMode, KeySignature, NamingSystem } from '@/core/music';
-import { signatureAccidentals, spellingName, tonicOf } from '@/core/music';
+import type { KeySignature, NamingSystem } from '@/core/music';
+import { signatureAccidentals, spellingName } from '@/core/music';
+import { keyName, tonicName } from '@/features/keyPractice';
 import { t } from '@/i18n';
-
-/** Name of the major or minor key of a signature, e.g. `Re maggiore`. */
-export function keyName(signature: KeySignature, mode: KeyMode, naming: NamingSystem): string {
-  return t.keySignature.keyName(spellingName(tonicOf(signature, mode), naming), mode);
-}
 
 /** How to find the major key of a signature, without naming it. */
 function majorRule(signature: KeySignature, naming: NamingSystem): string {
@@ -45,7 +41,7 @@ export function feedbackFor(
   const asked = currentKeyMode(state);
   const major = keyName(signature, 'major', naming);
   const minor = keyName(signature, 'minor', naming);
-  const majorTonic = spellingName(tonicOf(signature, 'major'), naming);
+  const majorTonic = tonicName(signature, 'major', naming);
 
   switch (event.kind) {
     case 'asked':
