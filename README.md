@@ -8,6 +8,7 @@ installed as an app (PWA) and works offline.
 - **Key signatures:** recognise the major key, its relative minor or both at a glance.
 - **Writing signatures:** from a key, enter its accidentals in order.
 - **Major or minor?** From a bar of music, tell a major key from its relative minor.
+- **Study notes:** the theory behind the exercises, topic by topic, with links both ways.
 
 **Live app:** https://carlobaruffini.github.io/piano-piano/
 

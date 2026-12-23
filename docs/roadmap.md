@@ -22,5 +22,6 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea
 | 11  | Key-signature exercise                                                       | ✅     | [features/key-signature.md](features/key-signature.md), ADR 0008                                          |
 | 12  | Signature-writing exercise: from the key to its accidentals                  | ✅     | [features/signature-writing.md](features/signature-writing.md), ADR 0009                                  |
 | 13  | "Major or minor?" exercise: tell the relative keys apart from a bar of music | ✅     | [features/major-or-minor.md](features/major-or-minor.md), ADR 0010                                        |
+| 14  | Study notes, linked with the exercises                                       | ✅     | [features/notes.md](features/notes.md), ADR 0011                                                          |
 | —   | Sampled piano sound                                                          | 💡     | e.g. `smplr`, behind `AudioEngine`                                                                        |
 | —   | English UI translation                                                       | 💡     | Strings are already centralised in `src/i18n/`                                                            |

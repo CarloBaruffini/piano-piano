@@ -8,9 +8,24 @@ import type { Clef, KeyMode, KeySignature, LedgerLines, NamingSystem } from '@/c
 export const it = {
   home: {
     title: 'Piano Piano',
-    subtitle: 'Scegli un esercizio.',
-    label: 'Esercizi',
+    subtitle: 'Ripassa gli appunti o scegli un esercizio.',
+    label: 'Appunti ed esercizi',
     back: 'Esercizi',
+  },
+  notes: {
+    title: 'Appunti',
+    subtitle: 'La teoria delle lezioni, argomento per argomento.',
+    description: 'Ripassa la teoria delle lezioni, argomento per argomento.',
+    index: 'Indice',
+    backToHome: 'Home',
+    pager: 'Altri argomenti',
+    previous: 'Precedente',
+    next: 'Successivo',
+    zoom: (picture: string) => `Ingrandisci: ${picture}`,
+    closeZoom: 'Chiudi',
+    /** From an exercise to its topics, and from a topic to its exercises. */
+    review: 'Ripassa negli appunti',
+    practise: 'Esercitati',
   },
   noteReading: {
     title: 'Lettura delle note',

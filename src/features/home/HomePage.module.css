@@ -7,6 +7,11 @@
   list-style: none;
 }
 
+/* The notes on a row of their own, above the exercises. */
+.list > :first-child {
+  grid-column: 1 / -1;
+}
+
 .card {
   display: flex;
   align-items: center;

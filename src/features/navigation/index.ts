@@ -1,1 +1,2 @@
-export { PATHS } from './paths';
+export type { ExerciseId } from './paths';
+export { PATHS, notesPath } from './paths';

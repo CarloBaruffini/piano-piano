@@ -7,12 +7,15 @@ There is no backend: everything runs in the browser, and preferences are stored 
 ## Layers
 
 ```
+content/
+  appunti/      Study notes and their pictures, copied from another document: never edited here
 src/
   core/         Pure TypeScript: music theory and exercise rules. No React, DOM, audio or VexFlow.
     music/        Pitch, pitch classes, MIDI, clefs and staff ranges, key signatures, note naming
                   (solfège / letters)
     exercises/    One folder per exercise type (generator, session reducer, statistics), plus
                   keyPractice/: results, weights and options shared by the exercises about keys
+    notes/        Topics, sections and addresses of the study notes, from their headings
     random.ts     Injectable random source (seedable in tests)
   audio/        Web Audio: AudioEngine (one shared AudioContext), the synthesized piano voice and
                 the microphone capture
@@ -20,9 +23,10 @@ src/
     microphone/   Pitch detection (pitchy) and the note tracker that turns frames into notes
   notation/     VexFlow adapter with <StaffView> (notes), <KeySignatureView> and <BarView> (signature
                 and notes). The only place that imports vexflow
-  components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, KeyNamePicker…
+  components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, KeyNamePicker,
+                ZoomableImage…
   features/     Screens and their hooks; wire core + input + audio + notation + stores together
-    home/         The home page: one card per exercise
+    home/         The home page: a card for the notes, then one per exercise
     keyPractice/  Results store, statistics, settings, feedback and rules shared by the exercises
                   about keys
     keySignature/ The key-signature exercise page
@@ -30,9 +34,11 @@ src/
     microphone/   useMicrophoneInput hook and status panel, reusable by any exercise
     navigation/   Address of each screen
     noteReading/  The note-reading exercise page
+    notes/        The index of the study notes and the page of a topic
     settings/     Persisted user settings (Zustand store)
     signatureWriting/  The signature-writing exercise page
     storage/      Moves saved data when a `localStorage` key is renamed
+    topicLinks/   Which topics of the notes go with each exercise, and the links both ways
   i18n/         UI strings (Italian), kept out of components
   app/          Router, providers and top-level layout
   styles/       Design tokens (light and dark) and global CSS
@@ -61,7 +67,9 @@ inside a module folder. Each module exposes its public API through an `index.ts`
 
 | Address             | Screen                                                                             |
 | ------------------- | ---------------------------------------------------------------------------------- |
-| `#/`                | Home page: choose an exercise                                                      |
+| `#/`                | Home page: open the notes or choose an exercise                                    |
+| `#/appunti`         | Index of the study notes ([features/notes.md](features/notes.md))                  |
+| `#/appunti/<slug>`  | A topic of the notes, or one of its sections                                       |
 | `#/lettura-note`    | Note reading ([features/note-reading.md](features/note-reading.md))                |
 | `#/tonalita`        | Key signatures ([features/key-signature.md](features/key-signature.md))            |
 | `#/armatura`        | Signature writing ([features/signature-writing.md](features/signature-writing.md)) |
@@ -148,5 +156,6 @@ renamed, removed or changes type. A new field with a default needs neither: the 
 `vite-plugin-pwa` generates the manifest and a Workbox service worker that precaches the whole
 build, including the Bravura music font (embedded in VexFlow's `vexflow/bravura` entry) and the
 self-hosted UI fonts. The notation module (VexFlow and its font, about 1 MB) is lazy-loaded
-with `React.lazy`, so the page renders while it downloads. CI deploys to GitHub Pages under `/piano-piano/` with hash routing
+with `React.lazy`, so the page renders while it downloads. The study notes and their Markdown renderer are
+another lazy chunk; their pictures (1.6 MB) are precached too. CI deploys to GitHub Pages under `/piano-piano/` with hash routing
 (see [0005](decisions/0005-github-pages-hosting.md)).

@@ -5,13 +5,13 @@ import styles from './ExerciseLayout.module.css';
 
 export interface ExerciseLayoutProps {
   readonly title: string;
-  readonly subtitle: string;
-  /** Link above the title, back to the list of exercises. */
+  readonly subtitle?: string;
+  /** Link above the title, back to the screen this one was opened from. */
   readonly back?: { readonly to: string; readonly label: string };
   readonly children: ReactNode;
 }
 
-/** Page frame shared by the home page and the exercises: width, title and way back. */
+/** Page frame shared by the home page, the exercises and the notes: width, title and way back. */
 export function ExerciseLayout({ title, subtitle, back, children }: ExerciseLayoutProps) {
   return (
     <main className={styles.page}>
@@ -23,7 +23,7 @@ export function ExerciseLayout({ title, subtitle, back, children }: ExerciseLayo
           </Link>
         )}
         <h1 className={styles.title}>{title}</h1>
-        <p className={styles.subtitle}>{subtitle}</p>
+        {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
       </header>
       {children}
     </main>

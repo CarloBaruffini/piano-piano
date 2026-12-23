@@ -5,3 +5,5 @@ playwright-report
 test-results
 pnpm-lock.yaml
 public/*.svg
+# The study notes come from another document and are replaced after every lesson
+content/appunti

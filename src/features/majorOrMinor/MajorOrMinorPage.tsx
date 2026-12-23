@@ -23,6 +23,7 @@ import {
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
+import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
 
 import { BarStaff } from './BarStaff';
@@ -115,6 +116,8 @@ export function MajorOrMinorPage() {
           resetProgress(KEY_MODES);
         }}
       />
+
+      <RelatedTopics exercise="majorOrMinor" />
     </ExerciseLayout>
   );
 }

@@ -24,6 +24,7 @@ import {
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
+import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
 
 import { feedbackFor } from './feedback';
@@ -127,6 +128,8 @@ export function KeySignaturePage() {
           resetProgress([settings.keyMode]);
         }}
       />
+
+      <RelatedTopics exercise="keySignature" />
     </ExerciseLayout>
   );
 }
