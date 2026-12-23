@@ -4,6 +4,8 @@ The user sees a short row of random notes on a staff and plays them, left to rig
 on a 12-key piano (on screen or with the computer keyboard) or on a real instrument through
 the microphone ([microphone-input.md](microphone-input.md)).
 
+Address: `#/lettura-note`, from the home page. Leaving the page releases the microphone.
+
 Code: `src/core/exercises/noteReading/` (rules), `src/features/noteReading/` (screen).
 
 ## Settings

@@ -1,9 +1,11 @@
 # Piano Piano
 
-A web app to practise **sight-reading**: it shows random notes on a staff
-(treble, bass or alto clef) and you play them on a piano keyboard, on screen
-or with your computer keyboard. It works on desktop, tablet and phone, can be
+A web app of short exercises for piano students. It works on desktop, tablet and phone, can be
 installed as an app (PWA) and works offline.
+
+- **Note reading:** random notes on a staff (treble, bass or alto clef), to play on a piano keyboard on
+  screen, with the computer keyboard or on a real instrument through the microphone.
+- **Key signatures:** recognise the major key, its relative minor or both at a glance.
 
 **Live app:** https://carlobaruffini.github.io/piano-piano/
 

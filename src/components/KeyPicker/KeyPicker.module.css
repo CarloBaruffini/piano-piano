@@ -1,0 +1,55 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 52px;
+  gap: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.key {
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  /* No double-tap zoom while answering quickly. */
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    border-color: var(--muted);
+  }
+}
+
+.key[data-mark='wrong'] {
+  color: var(--err);
+  border-color: var(--err);
+  text-decoration: line-through;
+}
+
+.key[data-mark='correct'] {
+  color: var(--bg);
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.key[data-mark='hint'] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-auto-rows: 48px;
+    gap: 5px;
+  }
+
+  .key {
+    font-size: 15px;
+  }
+}

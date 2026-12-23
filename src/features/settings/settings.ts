@@ -1,7 +1,13 @@
+import type { KeyExerciseMode, MaxAccidentals, SignatureClef } from '@/core/exercises/keySignature';
+import {
+  KEY_EXERCISE_MODES,
+  MAX_ACCIDENTALS_OPTIONS,
+  SIGNATURE_CLEFS,
+} from '@/core/exercises/keySignature';
 import type { Clef, LedgerLines, NamingSystem } from '@/core/music';
 import { CLEFS, LEDGER_LINE_OPTIONS, NAMING_SYSTEMS } from '@/core/music';
 
-/** User preferences. Documented in docs/features/note-reading.md. */
+/** User preferences of every exercise. Documented in the pages of docs/features/. */
 export interface Settings {
   readonly clef: Clef;
   readonly ledgerLines: LedgerLines;
@@ -11,6 +17,12 @@ export interface Settings {
   readonly sound: boolean;
   /** Answer by playing an instrument into the microphone (see docs/features/microphone-input.md). */
   readonly microphone: boolean;
+  /** Key-signature exercise: which key to name. */
+  readonly keyMode: KeyExerciseMode;
+  /** Key-signature exercise: largest number of sharps or flats. */
+  readonly maxSignatureAccidentals: MaxAccidentals;
+  /** Key-signature exercise: its clef, separate from the one of note reading. */
+  readonly signatureClef: SignatureClef;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -21,6 +33,9 @@ export const DEFAULT_SETTINGS: Settings = {
   showKeyNames: true,
   sound: true,
   microphone: false,
+  keyMode: 'major',
+  maxSignatureAccidentals: 3,
+  signatureClef: 'both',
 };
 
 const isOneOf = <T>(options: readonly T[], value: unknown): value is T =>
@@ -41,5 +56,10 @@ export function sanitizeSettings(stored: unknown): Partial<Settings> {
   if (typeof data.showKeyNames === 'boolean') result.showKeyNames = data.showKeyNames;
   if (typeof data.sound === 'boolean') result.sound = data.sound;
   if (typeof data.microphone === 'boolean') result.microphone = data.microphone;
+  if (isOneOf(KEY_EXERCISE_MODES, data.keyMode)) result.keyMode = data.keyMode;
+  if (isOneOf(MAX_ACCIDENTALS_OPTIONS, data.maxSignatureAccidentals)) {
+    result.maxSignatureAccidentals = data.maxSignatureAccidentals;
+  }
+  if (isOneOf(SIGNATURE_CLEFS, data.signatureClef)) result.signatureClef = data.signatureClef;
   return result;
 }

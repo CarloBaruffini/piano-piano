@@ -28,3 +28,21 @@ export function randomInt(min: number, max: number, random: Random): number {
 export function pickRandom<T>(items: readonly [T, ...T[]], random: Random): T {
   return items[randomInt(0, items.length - 1, random)] ?? items[0];
 }
+
+/**
+ * Returns a random element of a non-empty list, each with a probability proportional to its
+ * weight. Weights must be positive.
+ */
+export function pickWeighted<T>(
+  items: readonly [T, ...T[]],
+  weightOf: (item: T) => number,
+  random: Random,
+): T {
+  const total = items.reduce((sum, item) => sum + weightOf(item), 0);
+  let remaining = random() * total;
+  for (const item of items) {
+    remaining -= weightOf(item);
+    if (remaining < 0) return item;
+  }
+  return items[0];
+}

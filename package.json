@@ -2,7 +2,7 @@
   "name": "piano-piano",
   "private": true,
   "version": "0.1.0",
-  "description": "Sight-reading practice web app: read notes on the staff and play them on the keyboard.",
+  "description": "Short exercises for piano students: note reading and key signatures.",
   "type": "module",
   "packageManager": "pnpm@12.3.4",
   "engines": {

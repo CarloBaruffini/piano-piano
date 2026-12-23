@@ -1,0 +1,75 @@
+.section {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  width: 62px;
+  padding: 8px 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.item[data-level='new'] {
+  border-style: dashed;
+}
+
+.item[data-level='automatic'] {
+  border-color: var(--ok);
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.check {
+  font-size: 13px;
+  color: var(--ok);
+}
+
+.accuracy {
+  color: var(--muted);
+}
+
+.legend {
+  margin: 12px 0 16px;
+  font-size: 13px;
+  text-wrap: balance;
+  color: var(--muted);
+}
+
+/* Seven tiles per row on a phone: the whole "up to 3" range on one line. */
+@media (max-width: 520px) {
+  .list {
+    gap: 5px;
+  }
+
+  .item {
+    width: 44px;
+  }
+}

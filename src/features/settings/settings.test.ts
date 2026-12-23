@@ -11,8 +11,20 @@ describe('sanitizeSettings', () => {
         naming: 'letter',
         sound: false,
         microphone: true,
+        keyMode: 'relative',
+        maxSignatureAccidentals: 5,
+        signatureClef: 'bass',
       }),
-    ).toEqual({ clef: 'alto', ledgerLines: 2, naming: 'letter', sound: false, microphone: true });
+    ).toEqual({
+      clef: 'alto',
+      ledgerLines: 2,
+      naming: 'letter',
+      sound: false,
+      microphone: true,
+      keyMode: 'relative',
+      maxSignatureAccidentals: 5,
+      signatureClef: 'bass',
+    });
   });
 
   it('drops invalid or unknown values', () => {
@@ -22,6 +34,9 @@ describe('sanitizeSettings', () => {
         ledgerLines: 5,
         accidentals: 'yes',
         microphone: 1,
+        keyMode: 'dorian',
+        maxSignatureAccidentals: 4,
+        signatureClef: 'alto',
         foo: 1,
       }),
     ).toEqual({});

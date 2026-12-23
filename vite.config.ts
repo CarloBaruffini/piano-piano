@@ -19,9 +19,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Piano Piano — Lettura delle note',
+        name: 'Piano Piano',
         short_name: 'Piano Piano',
-        description: 'Esercizi di lettura delle note sul pentagramma.',
+        description: 'Esercizi di teoria e lettura per chi studia il pianoforte.',
         lang: 'it',
         start_url: BASE_PATH,
         scope: BASE_PATH,

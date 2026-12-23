@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { feedback, openApp } from './helpers';
+import { feedback, openNoteReading } from './helpers';
 
 // Runs in the "microphone" project only: Chromium's fake microphone plays a looping A4
 // (see e2e/fakeMicrophone.ts).
@@ -10,7 +10,7 @@ const microphoneSwitch = (page: Page) => page.getByRole('switch', { name: 'Micro
 const microphonePanel = (page: Page) => page.getByRole('region', { name: 'Microfono' });
 
 test.beforeEach(async ({ page }) => {
-  await openApp(page);
+  await openNoteReading(page);
 });
 
 test('answers with the notes played into the microphone', async ({ page }) => {

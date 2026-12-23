@@ -25,6 +25,13 @@ The UI is in Italian; code and docs use the English terms below.
 | Tasto bianco / nero                         | White / black key                | —                                                      |
 | Durata (semibreve, minima, semiminima…)     | Duration (whole, half, quarter…) | —                                                      |
 | Metronomo                                   | Metronome                        | —                                                      |
+| Armatura di chiave                          | Key signature                    | `KeySignature` (sharps > 0, flats < 0)                 |
+| Tonalità                                    | Key                              | `tonicOf(signature, mode)`                             |
+| Modo maggiore / minore                      | Major / minor mode               | `KeyMode`                                              |
+| Tonica                                      | Tonic                            | `tonicOf()`                                            |
+| Sensibile                                   | Leading note                     | —                                                      |
+| Relativa minore / maggiore                  | Relative minor / major           | `'relative'`                                           |
+| Circolo delle quinte                        | Circle of fifths                 | —                                                      |
 | Spartito                                    | Score / sheet music              | —                                                      |
 | Lettura a prima vista                       | Sight-reading                    | —                                                      |
 | Microfono                                   | Microphone                       | `'microphone'`, `MicrophoneCapture`                    |

@@ -1,10 +1,14 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
+import { Button } from '@/components/Button';
+import { ExerciseLayout } from '@/components/ExerciseLayout';
+import { FeedbackLine } from '@/components/FeedbackLine';
 import { Piano } from '@/components/Piano';
 import type { NoteReadingOptions } from '@/core/exercises/noteReading';
 import { midiInOctave } from '@/core/music';
 import { MicrophonePanel, useMicrophoneInput } from '@/features/microphone';
+import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
 import { t } from '@/i18n';
@@ -84,12 +88,11 @@ export function NoteReadingPage() {
   const position = Math.min(state.currentIndex + 1, state.notes.length);
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{t.app.title}</h1>
-        <p className={styles.subtitle}>{t.app.subtitle}</p>
-      </header>
-
+    <ExerciseLayout
+      title={t.noteReading.title}
+      subtitle={t.noteReading.subtitle}
+      back={{ to: PATHS.home, label: t.home.back }}
+    >
       <NoteReadingSettings settings={settings} onChange={changeSettings} />
 
       <div ref={staffSlot}>
@@ -102,9 +105,7 @@ export function NoteReadingPage() {
         </Suspense>
       </div>
 
-      <p className={styles.feedback} data-tone={feedback.tone} aria-live="polite">
-        {feedback.text}
-      </p>
+      <FeedbackLine feedback={feedback} />
 
       <MicrophonePanel microphone={microphone} naming={settings.naming} />
 
@@ -127,24 +128,20 @@ export function NoteReadingPage() {
       <SessionStats stats={state.stats} bestStreak={bestStreak} />
 
       <div className={styles.actions}>
-        <button
-          type="button"
-          className={styles.button}
+        <Button
           onClick={() => {
             startRound();
           }}
         >
           {t.actions.newRound}
-        </button>
-        <button type="button" className={styles.button} onClick={session.resetStats}>
-          {t.actions.resetStats}
-        </button>
+        </Button>
+        <Button onClick={session.resetStats}>{t.actions.resetStats}</Button>
       </div>
 
       <p className={styles.keyboardHint}>
         {t.keyboardHint} {KEYBOARD_HINT}
       </p>
-    </main>
+    </ExerciseLayout>
   );
 }
 
