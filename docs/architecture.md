@@ -1,6 +1,6 @@
 # Architecture
 
-Solfeggio is a static single-page app (React + TypeScript + Vite) installed as a PWA.
+Piano Piano is a static single-page app (React + TypeScript + Vite) installed as a PWA.
 There is no backend: everything runs in the browser, and preferences are stored in
 `localStorage`. The decisions behind this shape are recorded in [decisions/](decisions/).
 
@@ -22,6 +22,7 @@ src/
     microphone/   useMicrophoneInput hook and status panel, reusable by any exercise
     noteReading/  The note-reading exercise page
     settings/     Persisted user settings (Zustand store)
+    storage/      Moves saved data when a `localStorage` key is renamed
   i18n/         UI strings (Italian), kept out of components
   app/          Router, providers and top-level layout
   styles/       Design tokens (light and dark) and global CSS
@@ -101,21 +102,22 @@ Details and thresholds: [features/microphone-input.md](features/microphone-input
 
 ## State
 
-| State                                                                             | Where                                            | Persisted                               |
-| --------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
-| Settings (clef, ledger lines, accidentals, naming, key labels, sound, microphone) | `features/settings/settingsStore.ts` (Zustand)   | `localStorage` key `solfeggio:settings` |
-| Records (best streak)                                                             | `features/noteReading/recordsStore.ts` (Zustand) | `localStorage` key `solfeggio:records`  |
-| Current round, statistics of the session                                          | `useReducer` in `useNoteReadingSession`          | No                                      |
-| Open microphone, what it hears                                                    | `useMicrophoneInput`                             | No                                      |
+| State                                                                             | Where                                            | Persisted                                 |
+| --------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| Settings (clef, ledger lines, accidentals, naming, key labels, sound, microphone) | `features/settings/settingsStore.ts` (Zustand)   | `localStorage` key `piano-piano:settings` |
+| Records (best streak)                                                             | `features/noteReading/recordsStore.ts` (Zustand) | `localStorage` key `piano-piano:records`  |
+| Current round, statistics of the session                                          | `useReducer` in `useNoteReadingSession`          | No                                        |
+| Open microphone, what it hears                                                    | `useMicrophoneInput`                             | No                                        |
 
 Persisted stores declare a `version`; bump it and add a `migrate` function when a field is
 renamed, removed or changes type. A new field with a default needs neither: the sanitizing
-`merge` fills it in.
+`merge` fills it in. The app was called Solfeggio until December 2026: each store moves its old
+`solfeggio:*` entry to the new key with `renameStorageEntry`.
 
 ## Offline and deployment
 
 `vite-plugin-pwa` generates the manifest and a Workbox service worker that precaches the whole
 build, including the Bravura music font (embedded in VexFlow's `vexflow/bravura` entry) and the
 self-hosted UI fonts. The notation module (VexFlow and its font, about 1 MB) is lazy-loaded
-with `React.lazy`, so the page renders while it downloads. CI deploys to GitHub Pages under `/solfeggio/` with hash routing
+with `React.lazy`, so the page renders while it downloads. CI deploys to GitHub Pages under `/piano-piano/` with hash routing
 (see [0005](decisions/0005-github-pages-hosting.md)).

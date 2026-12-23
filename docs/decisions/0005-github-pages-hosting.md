@@ -1,7 +1,7 @@
 # 0005. Host on GitHub Pages with hash routing
 
 - **Status:** Accepted
-- **Date:** 2026-10-31
+- **Date:** 2026-10-31 (path updated on 2026-12-23, when the project was renamed from Solfeggio)
 
 ## Context
 
@@ -13,7 +13,7 @@ automatically, and free to host.
 - Deploy the Vite build to **GitHub Pages** from the `deploy` job in
   `.github/workflows/ci.yml`, which runs only on pushes to `main` and only after the
   `check` and `e2e` jobs succeed.
-- The site lives at `https://<user>.github.io/solfeggio/`, so Vite's `base` is `/solfeggio/`.
+- The site lives at `https://<user>.github.io/piano-piano/`, so Vite's `base` is `/piano-piano/`.
 - Use **hash routing** (`/#/route`): GitHub Pages has no fallback to `index.html`
   for unknown paths, and hash URLs work for deep links and the installed PWA alike.
 

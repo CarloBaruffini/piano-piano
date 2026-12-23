@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { FAKE_MICROPHONE_WAV } from './e2e/fakeMicrophone';
 
 const PORT = 4173;
-const BASE_URL = `http://localhost:${PORT}/solfeggio/`;
+const BASE_URL = `http://localhost:${PORT}/piano-piano/`;
 
 /**
  * End-to-end tests run against the production build served by `vite preview`,
