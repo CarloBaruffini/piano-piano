@@ -54,6 +54,12 @@ describe('summarizeKey', () => {
     expect(summarizeKey([quick, quick, right(5000)], fast).level).toBe('learning');
   });
 
+  it('can ask for more results where answers can be guessed', () => {
+    const quick = Array.from({ length: 4 }, () => right(1000));
+    expect(summarizeKey(quick, fast, 5).level).toBe('learning');
+    expect(summarizeKey([...quick, right(1000)], fast, 5).level).toBe('automatic');
+  });
+
   it('judges speed against the time of the question', () => {
     const results = [right(5000), right(5000), right(5000)];
     expect(summarizeKey(results, fast).level).toBe('learning');

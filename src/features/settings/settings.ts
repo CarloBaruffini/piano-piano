@@ -2,6 +2,8 @@ import type { MaxAccidentals, SignatureClef } from '@/core/exercises/keyPractice
 import { MAX_ACCIDENTALS_OPTIONS, SIGNATURE_CLEFS } from '@/core/exercises/keyPractice';
 import type { KeyExerciseMode } from '@/core/exercises/keySignature';
 import { KEY_EXERCISE_MODES } from '@/core/exercises/keySignature';
+import type { BarMode } from '@/core/exercises/majorOrMinor';
+import { BAR_MODES } from '@/core/exercises/majorOrMinor';
 import type { WritingMode } from '@/core/exercises/signatureWriting';
 import { WRITING_MODES } from '@/core/exercises/signatureWriting';
 import type { Clef, LedgerLines, NamingSystem } from '@/core/music';
@@ -27,6 +29,10 @@ export interface Settings {
   readonly writingMode: WritingMode;
   /** Signature-writing exercise: largest number of sharps or flats. */
   readonly maxWrittenAccidentals: MaxAccidentals;
+  /** "Major or minor?" exercise: which bars are asked. */
+  readonly barMode: BarMode;
+  /** "Major or minor?" exercise: largest number of sharps or flats in the signature. */
+  readonly maxBarAccidentals: MaxAccidentals;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -42,6 +48,8 @@ export const DEFAULT_SETTINGS: Settings = {
   signatureClef: 'both',
   writingMode: 'major',
   maxWrittenAccidentals: 3,
+  barMode: 'accidentals',
+  maxBarAccidentals: 3,
 };
 
 const isOneOf = <T>(options: readonly T[], value: unknown): value is T =>
@@ -70,6 +78,10 @@ export function sanitizeSettings(stored: unknown): Partial<Settings> {
   if (isOneOf(WRITING_MODES, data.writingMode)) result.writingMode = data.writingMode;
   if (isOneOf(MAX_ACCIDENTALS_OPTIONS, data.maxWrittenAccidentals)) {
     result.maxWrittenAccidentals = data.maxWrittenAccidentals;
+  }
+  if (isOneOf(BAR_MODES, data.barMode)) result.barMode = data.barMode;
+  if (isOneOf(MAX_ACCIDENTALS_OPTIONS, data.maxBarAccidentals)) {
+    result.maxBarAccidentals = data.maxBarAccidentals;
   }
   return result;
 }

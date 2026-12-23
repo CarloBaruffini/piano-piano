@@ -11,7 +11,12 @@ const LETTER_NAMES: Record<NamingSystem, Record<Letter, string>> = {
   letter: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
 };
 
-const ACCIDENTAL_SYMBOLS: Record<Accidental, string> = { [-1]: '♭', 0: '', 1: '♯' };
+const ACCIDENTAL_SYMBOLS: Record<Accidental, string> = {
+  [-1]: '♭',
+  0: '',
+  1: '♯',
+  2: '𝄪',
+};
 
 /** Name of a natural note letter, e.g. `Sol` or `G`. */
 export function letterName(letter: Letter, naming: NamingSystem): string {

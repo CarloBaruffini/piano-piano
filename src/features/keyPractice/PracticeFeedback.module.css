@@ -1,0 +1,18 @@
+.slot {
+  display: grid;
+  align-items: center;
+  min-height: 80px;
+}
+
+@media (max-width: 520px) {
+  .slot {
+    min-height: 100px;
+  }
+}
+
+/* The longest rules take one more line. */
+@media (max-width: 385px) {
+  .slot {
+    min-height: 114px;
+  }
+}

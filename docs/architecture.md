@@ -18,13 +18,15 @@ src/
                 the microphone capture
   input/        Note input devices. Each implements NoteInputSource and emits NoteInputEvent
     microphone/   Pitch detection (pitchy) and the note tracker that turns frames into notes
-  notation/     VexFlow adapter with <StaffView> (notes) and <KeySignatureView>. The only place that
-                imports vexflow
-  components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, SegmentedControl…
+  notation/     VexFlow adapter with <StaffView> (notes), <KeySignatureView> and <BarView> (signature
+                and notes). The only place that imports vexflow
+  components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, KeyNamePicker…
   features/     Screens and their hooks; wire core + input + audio + notation + stores together
     home/         The home page: one card per exercise
-    keyPractice/  Results store, statistics, settings and staff shared by the exercises about keys
+    keyPractice/  Results store, statistics, settings, feedback and rules shared by the exercises
+                  about keys
     keySignature/ The key-signature exercise page
+    majorOrMinor/ The "major or minor?" exercise page
     microphone/   useMicrophoneInput hook and status panel, reusable by any exercise
     navigation/   Address of each screen
     noteReading/  The note-reading exercise page
@@ -57,12 +59,13 @@ inside a module folder. Each module exposes its public API through an `index.ts`
 
 ## Screens
 
-| Address          | Screen                                                                             |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| `#/`             | Home page: choose an exercise                                                      |
-| `#/lettura-note` | Note reading ([features/note-reading.md](features/note-reading.md))                |
-| `#/tonalita`     | Key signatures ([features/key-signature.md](features/key-signature.md))            |
-| `#/armatura`     | Signature writing ([features/signature-writing.md](features/signature-writing.md)) |
+| Address             | Screen                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `#/`                | Home page: choose an exercise                                                      |
+| `#/lettura-note`    | Note reading ([features/note-reading.md](features/note-reading.md))                |
+| `#/tonalita`        | Key signatures ([features/key-signature.md](features/key-signature.md))            |
+| `#/armatura`        | Signature writing ([features/signature-writing.md](features/signature-writing.md)) |
+| `#/maggiore-minore` | Major or minor? ([features/major-or-minor.md](features/major-or-minor.md))         |
 
 ## Data flow of an exercise
 
@@ -122,16 +125,18 @@ Details and thresholds: [features/microphone-input.md](features/microphone-input
 
 ## State
 
-| State                                    | Where                                                  | Persisted                                         |
-| ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
-| Settings of every exercise               | `features/settings/settingsStore.ts` (Zustand)         | `localStorage` key `piano-piano:settings`         |
-| Records (best streak)                    | `features/noteReading/recordsStore.ts` (Zustand)       | `localStorage` key `piano-piano:records`          |
-| Latest results of each key signature     | `features/keySignature/progressStore.ts` (Zustand)     | `localStorage` key `piano-piano:key-progress`     |
-| Latest results of each written key       | `features/signatureWriting/progressStore.ts` (Zustand) | `localStorage` key `piano-piano:writing-progress` |
-| Current key-signature question           | `useReducer` in `useKeySignatureSession`               | No                                                |
-| Current key and what is written of it    | `useReducer` in `useSignatureWritingSession`           | No                                                |
-| Current round, statistics of the session | `useReducer` in `useNoteReadingSession`                | No                                                |
-| Open microphone, what it hears           | `useMicrophoneInput`                                   | No                                                |
+| State                                      | Where                                                  | Persisted                                         |
+| ------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------- |
+| Settings of every exercise                 | `features/settings/settingsStore.ts` (Zustand)         | `localStorage` key `piano-piano:settings`         |
+| Records (best streak)                      | `features/noteReading/recordsStore.ts` (Zustand)       | `localStorage` key `piano-piano:records`          |
+| Latest results of each key signature       | `features/keySignature/progressStore.ts` (Zustand)     | `localStorage` key `piano-piano:key-progress`     |
+| Latest results of each written key         | `features/signatureWriting/progressStore.ts` (Zustand) | `localStorage` key `piano-piano:writing-progress` |
+| Latest results of each major and minor bar | `features/majorOrMinor/progressStore.ts` (Zustand)     | `localStorage` key `piano-piano:bar-progress`     |
+| Current key-signature question             | `useReducer` in `useKeySignatureSession`               | No                                                |
+| Current key and what is written of it      | `useReducer` in `useSignatureWritingSession`           | No                                                |
+| Current bar and what is picked of its key  | `useReducer` in `useMajorOrMinorSession`               | No                                                |
+| Current round, statistics of the session   | `useReducer` in `useNoteReadingSession`                | No                                                |
+| Open microphone, what it hears             | `useMicrophoneInput`                                   | No                                                |
 
 Persisted stores declare a `version`; bump it and add a `migrate` function when a field is
 renamed, removed or changes type. A new field with a default needs neither: the sanitizing

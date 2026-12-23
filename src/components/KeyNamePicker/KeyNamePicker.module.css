@@ -1,0 +1,39 @@
+/* Lower rows than the other pickers: there are four of them, under a taller staff. */
+.tonics,
+.modes {
+  display: grid;
+  grid-auto-rows: 44px;
+  gap: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.tonics {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.modes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.key {
+  composes: key from '../KeyPicker/KeyPicker.module.css';
+}
+
+.key[aria-pressed='true']:not([data-mark]) {
+  color: var(--accent);
+  background: var(--staff-cursor);
+  border-color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .tonics,
+  .modes {
+    gap: 5px;
+  }
+
+  .modes {
+    margin-top: 10px;
+  }
+}

@@ -5,18 +5,8 @@
   border-radius: var(--radius-lg);
 }
 
-.feedbackSlot {
-  display: grid;
-  align-items: center;
-  min-height: 80px;
-}
-
 @media (max-width: 520px) {
   .placeholder {
     min-height: 145px;
-  }
-
-  .feedbackSlot {
-    min-height: 100px;
   }
 }

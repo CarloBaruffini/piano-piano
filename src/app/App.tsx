@@ -3,6 +3,7 @@ import { RouterProvider } from 'react-router/dom';
 
 import { HomePage } from '@/features/home';
 import { KeySignaturePage } from '@/features/keySignature';
+import { MajorOrMinorPage } from '@/features/majorOrMinor';
 import { PATHS } from '@/features/navigation';
 import { NoteReadingPage } from '@/features/noteReading';
 import { SignatureWritingPage } from '@/features/signatureWriting';
@@ -13,6 +14,7 @@ const router = createHashRouter([
   { path: PATHS.noteReading, element: <NoteReadingPage /> },
   { path: PATHS.keySignature, element: <KeySignaturePage /> },
   { path: PATHS.signatureWriting, element: <SignatureWritingPage /> },
+  { path: PATHS.majorOrMinor, element: <MajorOrMinorPage /> },
   { path: '*', element: <Navigate to={PATHS.home} replace /> },
 ]);
 

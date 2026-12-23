@@ -10,6 +10,8 @@ import {
 
 import type { Clef, Pitch } from '@/core/music';
 
+import { vexflowKey } from './vexflowKey';
+
 /** A note to draw, with its colour. */
 export interface StaffNote {
   readonly pitch: Pitch;
@@ -43,11 +45,6 @@ export function staffScale(width: number): number {
 /** Rendered height of the staff for a given width, in CSS pixels. */
 export function staffHeight(width: number): number {
   return Math.round(LOGICAL_HEIGHT * staffScale(width));
-}
-
-function vexflowKey(pitch: Pitch): string {
-  const accidental = pitch.accidental === 1 ? '#' : pitch.accidental === -1 ? 'b' : '';
-  return `${'cdefgab'.charAt(pitch.letter)}${accidental}/${pitch.octave}`;
 }
 
 /**

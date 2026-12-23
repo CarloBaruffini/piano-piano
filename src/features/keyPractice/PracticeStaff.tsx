@@ -1,9 +1,9 @@
 import { Suspense, lazy } from 'react';
 
 import type { Feedback } from '@/components/FeedbackLine';
-import { FeedbackLine } from '@/components/FeedbackLine';
 import type { Clef, Spelling } from '@/core/music';
 
+import { PracticeFeedback } from './PracticeFeedback';
 import styles from './PracticeStaff.module.css';
 
 // VexFlow and its embedded music font are large: load them in their own chunk while the
@@ -21,8 +21,7 @@ export interface PracticeStaffProps {
 }
 
 /**
- * The staff of a key exercise with the feedback under it. The feedback has room for the
- * longest explanation, so the answers do not move under the finger after a mistake.
+ * The staff of an exercise about signatures, with the feedback under it.
  */
 export function PracticeStaff({ clef, accidentals, label, feedback }: PracticeStaffProps) {
   return (
@@ -30,9 +29,7 @@ export function PracticeStaff({ clef, accidentals, label, feedback }: PracticeSt
       <Suspense fallback={<div className={styles.placeholder} />}>
         <KeySignatureView clef={clef} accidentals={accidentals} label={label} />
       </Suspense>
-      <div className={styles.feedbackSlot}>
-        <FeedbackLine feedback={feedback} />
-      </div>
+      <PracticeFeedback feedback={feedback} />
     </>
   );
 }

@@ -16,6 +16,8 @@ describe('sanitizeSettings', () => {
         signatureClef: 'bass',
         writingMode: 'both',
         maxWrittenAccidentals: 7,
+        barMode: 'mixed',
+        maxBarAccidentals: 5,
       }),
     ).toEqual({
       clef: 'alto',
@@ -28,6 +30,8 @@ describe('sanitizeSettings', () => {
       signatureClef: 'bass',
       writingMode: 'both',
       maxWrittenAccidentals: 7,
+      barMode: 'mixed',
+      maxBarAccidentals: 5,
     });
   });
 
@@ -43,6 +47,8 @@ describe('sanitizeSettings', () => {
         signatureClef: 'alto',
         writingMode: 'relative',
         maxWrittenAccidentals: 2,
+        barMode: 'major',
+        maxBarAccidentals: '3',
         foo: 1,
       }),
     ).toEqual({});
