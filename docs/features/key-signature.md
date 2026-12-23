@@ -6,7 +6,8 @@ recognise a key at a glance from the signature alone.
 Address: `#/tonalita`, from the home page.
 
 Code: `src/core/music/keySignature.ts` (theory), `src/core/exercises/keySignature/` (rules),
-`src/features/keySignature/` (screen). Decision record:
+`src/features/keySignature/` (screen). What it shares with [signature writing](signature-writing.md) is in
+`keyPractice`, both in `core/exercises/` and in `features/`. Decision record:
 [0008](../decisions/0008-key-signature-practice.md).
 
 ## Modes
@@ -32,7 +33,7 @@ trains skipping it.
 | `signatureClef`           | Chiave          | `treble` (Violino), `bass` (Basso), `both` (Entrambe) | `both`    | Yes                  |
 | `naming`                  | Nomi            | `solfege` (Do Re Mi), `letter` (C D E)                | `solfege` | No                   |
 
-`naming` is shared with note reading; the clef is not. With `both`, each question picks one of the two
+`naming` is shared with note reading; the clef is not, but signature writing uses the same one. With `both`, each question picks one of the two
 clefs at random. On screens narrower than 640 px everything but the mode is under "Altre impostazioni",
 so that the signature and the keys fit on one screen.
 
@@ -59,8 +60,8 @@ The relative minor is a minor third (three semitones) below the major.
 ## Which signature comes next
 
 The last 5 results of each signature are kept, separately for each mode. A result is: right at the
-first attempt or not, and the time from the question to the last right answer (capped at 15 s, so a
-break does not count). Signatures are drawn at random, never the same twice in a row, with this weight:
+first attempt or not, and the time from the question to the last right answer (capped at
+five times the fast time below, so a break does not count). Signatures are drawn at random, never the same twice in a row, with this weight:
 
 `1 + 5 × (share of mistakes) + min(2, max(0, average time ÷ fast time − 1))`
 

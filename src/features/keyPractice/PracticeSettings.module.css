@@ -26,31 +26,9 @@
   padding-top: 10px;
 }
 
-.staffPlaceholder {
-  min-height: 204px;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
-  border-radius: var(--radius-lg);
-}
-
-/* Room for the explanations, so the keys do not move under the finger after a mistake. */
-.feedbackSlot {
-  display: grid;
-  align-items: center;
-  min-height: 80px;
-}
-
 @media (max-width: 520px) {
-  .staffPlaceholder {
-    min-height: 158px;
-  }
-
   .settings {
     gap: 8px 22px;
     margin-bottom: 12px;
-  }
-
-  .feedbackSlot {
-    min-height: 100px;
   }
 }

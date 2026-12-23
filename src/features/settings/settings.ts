@@ -1,9 +1,9 @@
-import type { KeyExerciseMode, MaxAccidentals, SignatureClef } from '@/core/exercises/keySignature';
-import {
-  KEY_EXERCISE_MODES,
-  MAX_ACCIDENTALS_OPTIONS,
-  SIGNATURE_CLEFS,
-} from '@/core/exercises/keySignature';
+import type { MaxAccidentals, SignatureClef } from '@/core/exercises/keyPractice';
+import { MAX_ACCIDENTALS_OPTIONS, SIGNATURE_CLEFS } from '@/core/exercises/keyPractice';
+import type { KeyExerciseMode } from '@/core/exercises/keySignature';
+import { KEY_EXERCISE_MODES } from '@/core/exercises/keySignature';
+import type { WritingMode } from '@/core/exercises/signatureWriting';
+import { WRITING_MODES } from '@/core/exercises/signatureWriting';
 import type { Clef, LedgerLines, NamingSystem } from '@/core/music';
 import { CLEFS, LEDGER_LINE_OPTIONS, NAMING_SYSTEMS } from '@/core/music';
 
@@ -21,8 +21,12 @@ export interface Settings {
   readonly keyMode: KeyExerciseMode;
   /** Key-signature exercise: largest number of sharps or flats. */
   readonly maxSignatureAccidentals: MaxAccidentals;
-  /** Key-signature exercise: its clef, separate from the one of note reading. */
+  /** Exercises about keys: their clef, separate from the one of note reading. */
   readonly signatureClef: SignatureClef;
+  /** Signature-writing exercise: which keys are asked. */
+  readonly writingMode: WritingMode;
+  /** Signature-writing exercise: largest number of sharps or flats. */
+  readonly maxWrittenAccidentals: MaxAccidentals;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,6 +40,8 @@ export const DEFAULT_SETTINGS: Settings = {
   keyMode: 'major',
   maxSignatureAccidentals: 3,
   signatureClef: 'both',
+  writingMode: 'major',
+  maxWrittenAccidentals: 3,
 };
 
 const isOneOf = <T>(options: readonly T[], value: unknown): value is T =>
@@ -61,5 +67,9 @@ export function sanitizeSettings(stored: unknown): Partial<Settings> {
     result.maxSignatureAccidentals = data.maxSignatureAccidentals;
   }
   if (isOneOf(SIGNATURE_CLEFS, data.signatureClef)) result.signatureClef = data.signatureClef;
+  if (isOneOf(WRITING_MODES, data.writingMode)) result.writingMode = data.writingMode;
+  if (isOneOf(MAX_ACCIDENTALS_OPTIONS, data.maxWrittenAccidentals)) {
+    result.maxWrittenAccidentals = data.maxWrittenAccidentals;
+  }
   return result;
 }

@@ -114,15 +114,24 @@ export function isSamePitch(a: Pitch, b: Pitch): boolean {
   return a.letter === b.letter && a.accidental === b.accidental && a.octave === b.octave;
 }
 
+/** Whether two spellings are the same letter with the same accidental. */
+export function isSameSpelling(a: Spelling, b: Spelling): boolean {
+  return a.letter === b.letter && a.accidental === b.accidental;
+}
+
 const LETTER_CHARS = 'CDEFGAB';
+
+/** Formats a spelling with ASCII accidentals: `C`, `F#`, `Bb`. */
+export function formatSpelling({ letter, accidental }: Spelling): string {
+  return LETTER_CHARS.charAt(letter) + (accidental === 1 ? '#' : accidental === -1 ? 'b' : '');
+}
 
 /**
  * Formats a pitch in scientific pitch notation with ASCII accidentals:
  * `C4`, `F#5`, `Bb3`. Handy for logs, test names and fixtures.
  */
 export function formatPitch(pitch: Pitch): string {
-  const accidental = pitch.accidental === 1 ? '#' : pitch.accidental === -1 ? 'b' : '';
-  return `${LETTER_CHARS.charAt(pitch.letter)}${accidental}${pitch.octave}`;
+  return `${formatSpelling(pitch)}${pitch.octave}`;
 }
 
 /** Parses {@link formatPitch} notation (`C4`, `F#5`, `Bb3`). Throws on invalid input. */

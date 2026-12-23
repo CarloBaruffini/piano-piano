@@ -3,4 +3,5 @@ export const PATHS = {
   home: '/',
   noteReading: '/lettura-note',
   keySignature: '/tonalita',
+  signatureWriting: '/armatura',
 } as const;

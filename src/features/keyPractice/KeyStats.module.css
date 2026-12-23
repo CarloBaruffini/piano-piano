@@ -12,6 +12,13 @@
   color: var(--muted);
 }
 
+.groupName {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .list {
   display: flex;
   flex-wrap: wrap;

@@ -9,12 +9,12 @@
 
 .target {
   /* Reserve the rendered height (see renderKeySignature) to avoid a layout shift. */
-  min-height: 202px;
+  min-height: 185px;
 }
 
 @container (width < 480px) {
   .target {
-    min-height: 156px;
+    min-height: 143px;
   }
 }
 

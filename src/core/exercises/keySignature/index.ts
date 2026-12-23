@@ -1,3 +1,3 @@
 export * from './generator';
-export * from './progress';
+export * from './modes';
 export * from './session';

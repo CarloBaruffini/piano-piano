@@ -11,3 +11,12 @@
 .button:hover {
   border-color: var(--muted);
 }
+
+.button[data-variant='primary'] {
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
