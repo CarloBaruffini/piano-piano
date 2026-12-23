@@ -7,7 +7,12 @@ import type { ExerciseId } from '@/features/navigation';
  * `##` and `###` headings exactly. `links.test.ts` fails when one no longer exists.
  */
 export const TOPICS_BY_EXERCISE: Record<ExerciseId, readonly string[]> = {
-  noteReading: ['Le chiavi musicali', 'Il grande pentagramma', 'Le alterazioni'],
+  noteReading: [
+    'Le chiavi musicali',
+    'Il grande pentagramma',
+    'Le alterazioni',
+    'Tonalità e armatura di chiave',
+  ],
   scales: [
     'Toni e semitoni',
     'Le scale maggiori',

@@ -16,7 +16,10 @@ export function feedbackFor(event: SessionEvent, naming: NamingSystem): Feedback
       return {
         text: event.hint
           ? t.feedback.wrongWithHint(played, pitchName(event.expected, naming))
-          : t.feedback.wrong(played),
+          : t.feedback.wrong(
+              played,
+              event.rule ? t.feedback.accidentalRules[event.rule] : t.feedback.retry,
+            ),
         tone: 'wrong',
       };
     }

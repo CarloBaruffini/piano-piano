@@ -1,6 +1,7 @@
-import type { Pitch, PitchClass } from '@/core/music';
+import type { KeySignature, Pitch, PitchClass } from '@/core/music';
 import { pitchClass, pitchClassOfMidi } from '@/core/music';
 
+import type { AccidentalRule, ReadingNote, Round } from './round';
 import type { ReadingStats } from './stats';
 import { EMPTY_STATS, withCorrectAnswer, withWrongAnswer } from './stats';
 
@@ -8,8 +9,7 @@ import { EMPTY_STATS, withCorrectAnswer, withWrongAnswer } from './stats';
 export const HINT_AFTER_WRONG_ATTEMPTS = 2;
 
 /** A note of the current round and how many times it was answered wrongly. */
-export interface RoundNote {
-  readonly pitch: Pitch;
+export interface RoundNote extends ReadingNote {
   readonly wrongAttempts: number;
 }
 
@@ -21,6 +21,8 @@ export type SessionEvent =
       readonly kind: 'wrong';
       readonly expected: Pitch;
       readonly played: PitchClass;
+      /** The rule about accidentals that was forgotten, when the key played shows it. */
+      readonly rule: AccidentalRule | null;
       /** Whether the correct key should now be revealed. */
       readonly hint: boolean;
     }
@@ -33,6 +35,8 @@ export type SessionEvent =
     };
 
 export interface SessionState {
+  readonly signature: KeySignature;
+  readonly barLength: Round['barLength'];
   readonly notes: readonly RoundNote[];
   /** Index of the note to play; equals `notes.length` when the round is complete. */
   readonly currentIndex: number;
@@ -43,8 +47,8 @@ export interface SessionState {
 }
 
 export type SessionAction =
-  /** Replaces the round with new pitches, keeping the statistics. */
-  | { readonly type: 'startRound'; readonly pitches: readonly Pitch[]; readonly at: number }
+  /** Replaces the round with a new one, keeping the statistics. */
+  | { readonly type: 'startRound'; readonly round: Round; readonly at: number }
   /** A note was played; answers are compared by pitch class. Ignored when the round is complete. */
   | { readonly type: 'answer'; readonly midi: number; readonly at: number }
   | { readonly type: 'resetStats' };
@@ -52,10 +56,12 @@ export type SessionAction =
 /** Display state of a note on the staff. */
 export type NoteDisplayState = 'pending' | 'current' | 'correct' | 'missed';
 
-/** Creates a session whose first round uses `pitches`. */
-export function createSession(pitches: readonly Pitch[], at: number): SessionState {
+/** Creates a session whose first round is `round`. */
+export function createSession(round: Round, at: number): SessionState {
   return {
-    notes: pitches.map((pitch) => ({ pitch, wrongAttempts: 0 })),
+    signature: round.signature,
+    barLength: round.barLength,
+    notes: round.notes.map((note) => ({ ...note, wrongAttempts: 0 })),
     currentIndex: 0,
     currentSince: at,
     stats: EMPTY_STATS,
@@ -67,7 +73,7 @@ export function createSession(pitches: readonly Pitch[], at: number): SessionSta
 export function sessionReducer(state: SessionState, action: SessionAction): SessionState {
   switch (action.type) {
     case 'startRound':
-      return { ...createSession(action.pitches, action.at), stats: state.stats };
+      return { ...createSession(action.round, action.at), stats: state.stats };
     case 'resetStats':
       return { ...state, stats: EMPTY_STATS };
     case 'answer':
@@ -79,7 +85,8 @@ function answer(state: SessionState, midi: number, at: number): SessionState {
   const target = currentNote(state);
   if (!target) return state;
 
-  if (pitchClassOfMidi(midi) !== pitchClass(target.pitch)) {
+  const played = pitchClassOfMidi(midi);
+  if (played !== pitchClass(target.pitch)) {
     const updated: RoundNote = { ...target, wrongAttempts: target.wrongAttempts + 1 };
     return {
       ...state,
@@ -88,7 +95,8 @@ function answer(state: SessionState, midi: number, at: number): SessionState {
       lastEvent: {
         kind: 'wrong',
         expected: target.pitch,
-        played: pitchClassOfMidi(midi),
+        played,
+        rule: target.slips.find((slip) => slip.played === played)?.rule ?? null,
         hint: updated.wrongAttempts >= HINT_AFTER_WRONG_ATTEMPTS,
       },
     };

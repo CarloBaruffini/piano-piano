@@ -39,6 +39,14 @@
   pointer-events: none;
 }
 
+/* Notes in bars are closer on narrow screens. */
+@container (width < 480px) {
+  .cursor[data-bars='true'] {
+    width: 32px;
+    margin-left: -16px;
+  }
+}
+
 .cursor[hidden] {
   display: none;
 }

@@ -23,6 +23,7 @@ describe('links between exercises and notes', () => {
 
   it('finds the exercises about a topic', () => {
     expect(exercisesAbout('Tonalità e armatura di chiave')).toEqual([
+      'noteReading',
       'keySignature',
       'signatureWriting',
     ]);

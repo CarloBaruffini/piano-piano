@@ -1,6 +1,7 @@
 import type { SignatureClef } from '@/core/exercises/keyPractice';
 import type { KeyExerciseMode } from '@/core/exercises/keySignature';
 import type { BarMode } from '@/core/exercises/majorOrMinor';
+import type { AccidentalRule, MaxSignature } from '@/core/exercises/noteReading';
 import type { ScaleMode } from '@/core/exercises/scales';
 import type { WritingMode } from '@/core/exercises/signatureWriting';
 import type {
@@ -144,7 +145,6 @@ export const it = {
   /** Shared by the exercises about keys. */
   keyPractice: {
     mode: 'Modalità',
-    moreSettings: 'Altre impostazioni',
     maxAccidentals: 'Alterazioni max',
     clefs: {
       treble: 'Violino',
@@ -265,10 +265,18 @@ export const it = {
   },
   settings: {
     label: 'Impostazioni',
+    more: 'Altre impostazioni',
     clef: 'Chiave',
     clefs: { treble: 'Violino', bass: 'Basso', alto: 'Contralto' } satisfies Record<Clef, string>,
     ledgerLines: 'Tagli addizionali',
     ledgerLineOptions: { 0: 'Nessuno', 1: '1', 2: '2' } satisfies Record<LedgerLines, string>,
+    signature: 'Armatura',
+    signatureOptions: {
+      0: 'Nessuna',
+      3: 'Max 3',
+      5: 'Max 5',
+      7: 'Max 7',
+    } satisfies Record<MaxSignature, string>,
     naming: 'Nomi',
     namingOptions: { solfege: 'Do Re Mi', letter: 'C D E' } satisfies Record<NamingSystem, string>,
     accidentals: 'Alterazioni ♯ ♭',
@@ -277,13 +285,24 @@ export const it = {
     microphone: 'Microfono',
   },
   staff: {
-    label: (clef: Clef, position: number, total: number) =>
-      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, nota ${position} di ${total}`,
+    label: (clef: Clef, signature: KeySignature, position: number, total: number) =>
+      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${
+        signature === 0 ? '' : `${it.keyPractice.accidentalCount(signature)}, `
+      }nota ${position} di ${total}`,
   },
   feedback: {
     start: 'Suona la nota evidenziata',
     correct: (note: string) => `✓ ${note}`,
-    wrong: (played: string) => `✗ Hai suonato ${played} — riprova`,
+    wrong: (played: string, advice: string) => `✗ Hai suonato ${played} — ${advice}`,
+    retry: 'riprova',
+    /** The rule that was forgotten, when the right line was played with the wrong accidental. */
+    accidentalRules: {
+      signature: 'controlla l’armatura di chiave',
+      sign: 'guarda il segno davanti alla nota',
+      bar: 'un’alterazione vale fino alla fine della battuta',
+      barline: 'la stanghetta annulla le alterazioni della battuta prima',
+      octave: 'un’alterazione vale solo sulla sua riga o nel suo spazio',
+    } satisfies Record<AccidentalRule, string>,
     wrongWithHint: (played: string, expected: string) =>
       `✗ Hai suonato ${played} — la nota è ${expected}`,
     roundComplete: (firstAttempt: number, total: number) =>

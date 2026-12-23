@@ -89,6 +89,14 @@ export function midiNumber(pitch: Pitch): number {
   return (pitch.octave + 1) * 12 + LETTER_SEMITONES[pitch.letter] + pitch.accidental;
 }
 
+/**
+ * Octave of the key that plays a written pitch. It is not always the written one: C♭5 is played on B4 and
+ * B♯4 on C5.
+ */
+export function soundingOctave(pitch: Pitch): number {
+  return Math.floor(midiNumber(pitch) / 12) - 1;
+}
+
 /** Pitch class of a MIDI note number. */
 export function pitchClassOfMidi(midi: number): PitchClass {
   return mod(midi, 12);

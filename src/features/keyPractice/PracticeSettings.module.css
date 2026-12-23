@@ -6,26 +6,6 @@
   margin-bottom: 18px;
 }
 
-.more {
-  flex-basis: 100%;
-}
-
-.moreSummary {
-  width: fit-content;
-  padding: 4px 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.moreContent {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 22px;
-  padding-top: 10px;
-}
-
 @media (max-width: 520px) {
   .settings {
     gap: 8px 22px;

@@ -3,7 +3,8 @@
 A web app of short exercises for piano students. It works on desktop, tablet and phone, can be
 installed as an app (PWA) and works offline.
 
-- **Note reading:** random notes on a staff (treble, bass or alto clef), to play on a piano keyboard on
+- **Note reading:** random notes on a staff (treble, bass or alto clef), or two
+  bars after a key signature, to play on a piano keyboard on
   screen, with the computer keyboard or on a real instrument through the microphone.
 - **Scales:** play major and minor scales (natural, harmonic, melodic) note by note, in the same ways.
 - **Key signatures:** recognise the major key, its relative minor or both at a glance.

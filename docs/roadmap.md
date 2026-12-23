@@ -24,5 +24,6 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea
 | 13  | "Major or minor?" exercise: tell the relative keys apart from a bar of music | ✅     | [features/major-or-minor.md](features/major-or-minor.md), ADR 0010                                        |
 | 14  | Study notes, linked with the exercises                                       | ✅     | [features/notes.md](features/notes.md), ADR 0011                                                          |
 | 15  | Scale exercise: play major and minor scales note by note                     | ✅     | [features/scales.md](features/scales.md), ADR 0012                                                        |
+| 16  | Note reading with a key signature, bars and natural signs                    | ✅     | [features/note-reading.md](features/note-reading.md), ADR 0013                                            |
 | —   | Sampled piano sound                                                          | 💡     | e.g. `smplr`, behind `AudioEngine`                                                                        |
 | —   | English UI translation                                                       | 💡     | Strings are already centralised in `src/i18n/`                                                            |

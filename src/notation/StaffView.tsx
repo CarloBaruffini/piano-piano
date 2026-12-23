@@ -1,6 +1,6 @@
 import { use, useLayoutEffect, useRef } from 'react';
 
-import type { Clef, Pitch } from '@/core/music';
+import type { Accidental, Clef, KeySignature, Pitch } from '@/core/music';
 import { pitchClass } from '@/core/music';
 
 import { loadNotationFonts } from './fonts';
@@ -14,6 +14,8 @@ export type StaffNoteState = 'pending' | 'current' | 'correct' | 'missed';
 
 export interface StaffViewNote {
   readonly pitch: Pitch;
+  /** Accidental written before the note: 0 is a natural sign, `null` nothing. */
+  readonly sign: Accidental | null;
   readonly state: StaffNoteState;
 }
 
@@ -27,8 +29,11 @@ export const STAFF_NOTE_COLORS: Record<StaffNoteState, string> = {
 
 export interface StaffViewProps {
   readonly clef: Clef;
+  readonly signature: KeySignature;
   /** Notes in reading order; at most one should be `current`. */
   readonly notes: readonly StaffViewNote[];
+  /** Notes between two bar lines, or `null` for a row of notes without bars. */
+  readonly barLength: number | null;
   /** Accessible description of the staff. */
   readonly label: string;
 }
@@ -37,7 +42,7 @@ export interface StaffViewProps {
  * A staff with a highlighted current note. Suspends until the music font is loaded,
  * so render it inside a `<Suspense>` boundary.
  */
-export function StaffView({ clef, notes, label }: StaffViewProps) {
+export function StaffView({ clef, signature, notes, barLength, label }: StaffViewProps) {
   use(loadNotationFonts());
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const targetRef = useRef<HTMLDivElement>(null);
@@ -55,12 +60,18 @@ export function StaffView({ clef, notes, label }: StaffViewProps) {
     const layout = renderStaff(target, {
       width,
       clef,
-      notes: notes.map((note) => ({ pitch: note.pitch, color: STAFF_NOTE_COLORS[note.state] })),
+      signature,
+      barLength,
+      notes: notes.map(({ pitch, sign, state }) => ({
+        pitch,
+        sign,
+        color: STAFF_NOTE_COLORS[state],
+      })),
     });
 
     placeCursor(cursor, layout.noteCenters[currentIndex], currentIndex > previousIndex.current);
     previousIndex.current = currentIndex;
-  }, [width, clef, notes, currentIndex]);
+  }, [width, clef, signature, barLength, notes, currentIndex]);
 
   return (
     <div
@@ -69,9 +80,16 @@ export function StaffView({ clef, notes, label }: StaffViewProps) {
       role="img"
       aria-label={label}
       data-testid="staff"
+      data-signature={signature}
       data-current-pitch-class={current ? pitchClass(current.pitch) : undefined}
     >
-      <div ref={cursorRef} className={styles.cursor} hidden aria-hidden="true" />
+      <div
+        ref={cursorRef}
+        className={styles.cursor}
+        data-bars={barLength !== null}
+        hidden
+        aria-hidden="true"
+      />
       <div ref={targetRef} className={styles.target} />
     </div>
   );
