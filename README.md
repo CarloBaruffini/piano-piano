@@ -1,11 +1,11 @@
-# Solfeggio
+# Piano Piano
 
 A web app to practise **sight-reading**: it shows random notes on a staff
 (treble, bass or alto clef) and you play them on a piano keyboard, on screen
 or with your computer keyboard. It works on desktop, tablet and phone, can be
 installed as an app (PWA) and works offline.
 
-**Live app:** https://carlobaruffini.github.io/solfeggio/
+**Live app:** https://carlobaruffini.github.io/piano-piano/
 
 The user interface is in Italian; code and documentation are in English.
 
@@ -16,7 +16,7 @@ Requirements: Node 24 (see `.nvmrc`) and pnpm (the version is pinned in `package
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:5173/solfeggio/
+pnpm dev          # http://localhost:5173/piano-piano/
 ```
 
 | Script                              | What it does                                               |

@@ -5,8 +5,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// The app is served from https://<user>.github.io/solfeggio/ (see docs/decisions/0005-github-pages-hosting.md).
-const BASE_PATH = '/solfeggio/';
+// The app is served from https://<user>.github.io/piano-piano/ (see docs/decisions/0005-github-pages-hosting.md).
+const BASE_PATH = '/piano-piano/';
 const THEME_COLOR = '#2d5b8c';
 const BACKGROUND_COLOR = '#f3efe6';
 
@@ -19,8 +19,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Solfeggio — Lettura delle note',
-        short_name: 'Solfeggio',
+        name: 'Piano Piano — Lettura delle note',
+        short_name: 'Piano Piano',
         description: 'Esercizi di lettura delle note sul pentagramma.',
         lang: 'it',
         start_url: BASE_PATH,

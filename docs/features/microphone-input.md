@@ -10,7 +10,7 @@ tracking), `src/features/microphone/` (hook and status panel). Decision record:
 ## Using it
 
 - The **Microfono** switch (in the settings bar) turns it on; the browser asks for permission
-  the first time. The setting is remembered (`microphone` in `solfeggio:settings`).
+  the first time. The setting is remembered (`microphone` in `piano-piano:settings`).
 - After a reload with the switch on, browsers need a tap before audio can start: the panel
   shows **"Attiva il microfono"**.
 - Turning the switch off releases the microphone (the browser's recording indicator goes off).

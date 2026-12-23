@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import { renameStorageEntry } from '@/features/storage';
+
 interface RecordsStore {
   readonly bestStreak: number;
   /** Raises the best streak if `streak` beats it. */
@@ -8,7 +10,10 @@ interface RecordsStore {
   readonly reset: () => void;
 }
 
-/** Persisted personal records (`localStorage` key `solfeggio:records`). */
+// The app was called Solfeggio until December 2026.
+renameStorageEntry('solfeggio:records', 'piano-piano:records');
+
+/** Persisted personal records (`localStorage` key `piano-piano:records`). */
 export const useRecordsStore = create<RecordsStore>()(
   persist(
     (set) => ({
@@ -21,7 +26,7 @@ export const useRecordsStore = create<RecordsStore>()(
       },
     }),
     {
-      name: 'solfeggio:records',
+      name: 'piano-piano:records',
       version: 1,
       partialize: ({ bestStreak }) => ({ bestStreak }),
       merge: (persisted, current) => {

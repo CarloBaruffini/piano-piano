@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
  * Audio file that Chromium plays as its fake microphone (it loops it):
  * a piano-like A4, struck every two seconds.
  */
-export const FAKE_MICROPHONE_WAV = join(tmpdir(), 'solfeggio-e2e', 'microphone-a4.wav');
+export const FAKE_MICROPHONE_WAV = join(tmpdir(), 'piano-piano-e2e', 'microphone-a4.wav');
 
 const SAMPLE_RATE = 48000;
 const LOOP_SECONDS = 2;

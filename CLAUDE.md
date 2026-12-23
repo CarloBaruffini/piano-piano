@@ -4,7 +4,7 @@ Working agreements for Claude Code (and humans) in this repository.
 
 ## Project
 
-Solfeggio is a sight-reading practice web app, installable as a PWA: it shows random
+Piano Piano is a sight-reading practice web app, installable as a PWA: it shows random
 notes on a staff and the user plays them on a piano keyboard. Static site, no backend,
 deployed to GitHub Pages. Read [docs/architecture.md](docs/architecture.md) before
 changing structure, and the relevant page in [docs/features/](docs/features/) before
@@ -17,7 +17,7 @@ Italian: talk to them in Italian. Use the English music terms from
 ## Commands
 
 ```bash
-pnpm dev            # dev server at http://localhost:5173/solfeggio/
+pnpm dev            # dev server at http://localhost:5173/piano-piano/
 pnpm lint           # ESLint, including the layering rule
 pnpm typecheck
 pnpm test           # Vitest (unit + component)
@@ -87,6 +87,6 @@ Also run `pnpm test:e2e` when UI behaviour changes.
 - Microphone analysis runs on `requestAnimationFrame`: it pauses in background tabs and crawls
   (1–2 fps) in throttled previews such as the Claude browser pane, which also blocks the real
   microphone there. Check detection with unit tests and the fake-microphone e2e project.
-- The app is served under `/solfeggio/` (Vite `base`) with hash routing: reference public assets
+- The app is served under `/piano-piano/` (Vite `base`) with hash routing: reference public assets
   through `import.meta.env.BASE_URL`, and use `#/…` links.
 - TypeScript is pinned to 6.0.x until typescript-eslint supports 7 (see ADR 0002).

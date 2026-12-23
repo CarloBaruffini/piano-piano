@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The app is now called **Piano Piano** and lives at
+  https://carlobaruffini.github.io/piano-piano/. Settings and the best streak carry over in the same
+  browser; an installed app must be installed again from the new address.
 - Rewrote the app in React + TypeScript with the same features as the prototype.
 - The music font and UI fonts are bundled with the app: no external CDN is needed.
 - Average response time uses the Italian decimal comma (e.g. 2,4 s).

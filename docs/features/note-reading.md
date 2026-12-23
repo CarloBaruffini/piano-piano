@@ -18,7 +18,7 @@ Code: `src/core/exercises/noteReading/` (rules), `src/features/noteReading/` (sc
 | `sound`        | Suono             | on / off                                               | on        | No                  |
 | `microphone`   | Microfono         | on / off                                               | off       | No                  |
 
-Settings are persisted in `localStorage` (`solfeggio:settings`).
+Settings are persisted in `localStorage` (`piano-piano:settings`).
 
 ## Note generation
 
@@ -73,7 +73,7 @@ The first round, generated before the staff is laid out, uses the viewport width
 | Wrong        | Errori       | Number of wrong key presses                                                                                              |
 | Accuracy     | Precisione   | correct ÷ (correct + wrong), rounded to an integer %; "—" before the first press                                         |
 | Streak       | Serie        | Consecutive notes answered right at the first attempt; a wrong press resets it                                           |
-| Best streak  | Record serie | Highest streak ever; persisted (`solfeggio:records`)                                                                     |
+| Best streak  | Record serie | Highest streak ever; persisted (`piano-piano:records`)                                                                   |
 | Average time | Tempo medio  | Mean time from a note becoming current to its correct answer, in seconds with one decimal, Italian format (e.g. `2,4 s`) |
 
 "Nuove note" starts a new round; "Azzera statistiche" resets the statistics and the best streak.

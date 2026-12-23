@@ -1,0 +1,1 @@
+export { renameStorageEntry } from './renameStorageEntry';
