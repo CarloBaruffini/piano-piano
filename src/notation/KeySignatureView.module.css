@@ -1,0 +1,23 @@
+.card {
+  container-type: inline-size;
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.target {
+  /* Reserve the rendered height (see renderKeySignature) to avoid a layout shift. */
+  min-height: 202px;
+}
+
+@container (width < 480px) {
+  .target {
+    min-height: 156px;
+  }
+}
+
+.target :global(svg) {
+  display: block;
+}

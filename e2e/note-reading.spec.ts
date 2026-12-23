@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-import { currentPitchClass, feedback, openApp, pianoKeys, playPitchClass, staff } from './helpers';
+import {
+  currentPitchClass,
+  feedback,
+  openNoteReading,
+  pianoKeys,
+  playPitchClass,
+  staff,
+} from './helpers';
 
 test.beforeEach(async ({ page }) => {
-  await openApp(page);
+  await openNoteReading(page);
 });
 
 test('shows a staff with a round of notes and a 12-key piano', async ({ page, isMobile }) => {

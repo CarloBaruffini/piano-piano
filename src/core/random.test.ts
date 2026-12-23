@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSeededRandom, pickRandom, randomInt } from './random';
+import { createSeededRandom, pickRandom, pickWeighted, randomInt } from './random';
 
 describe('createSeededRandom', () => {
   it('returns the same sequence for the same seed', () => {
@@ -33,5 +33,16 @@ describe('pickRandom', () => {
     for (let i = 0; i < 100; i++) {
       expect(['a', 'b']).toContain(pickRandom(['a', 'b'], random));
     }
+  });
+});
+
+describe('pickWeighted', () => {
+  it('picks each element in proportion to its weight', () => {
+    const random = createSeededRandom(5);
+    const picks = Array.from({ length: 4000 }, () =>
+      pickWeighted(['rare', 'common'], (item) => (item === 'common' ? 3 : 1), random),
+    );
+    const share = picks.filter((item) => item === 'common').length / picks.length;
+    expect(share).toBeCloseTo(0.75, 1);
   });
 });

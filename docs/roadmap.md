@@ -18,5 +18,8 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea
 | 7   | Note durations and rhythm reading                                            | 📋     | Builds on the metronome; timing evaluation in `core/`                                                     |
 | 8   | Microphone input for acoustic instruments                                    | ✅     | [features/microphone-input.md](features/microphone-input.md), ADR 0006. Monophonic; chords need ML models |
 | 9   | Load scores (MusicXML) and play along                                        | 💡     | OpenSheetMusicDisplay inside `notation/`                                                                  |
+| 10  | Home page with several exercises                                             | ✅     | ADR 0007                                                                                                  |
+| 11  | Key-signature exercise                                                       | ✅     | [features/key-signature.md](features/key-signature.md), ADR 0008                                          |
+| 12  | "Major or minor?" exercise: tell the relative keys apart from a bar of music | 📋     | Uses the raised 6th and 7th degrees of the harmonic and melodic minor                                     |
 | —   | Sampled piano sound                                                          | 💡     | e.g. `smplr`, behind `AudioEngine`                                                                        |
 | —   | English UI translation                                                       | 💡     | Strings are already centralised in `src/i18n/`                                                            |

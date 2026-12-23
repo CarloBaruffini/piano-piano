@@ -1,14 +1,8 @@
+import type { Feedback } from '@/components/FeedbackLine';
 import type { SessionEvent } from '@/core/exercises/noteReading';
 import type { NamingSystem } from '@/core/music';
 import { pitchClassNames, pitchName } from '@/core/music';
 import { t } from '@/i18n';
-
-export type FeedbackTone = 'neutral' | 'correct' | 'wrong' | 'complete';
-
-export interface Feedback {
-  readonly text: string;
-  readonly tone: FeedbackTone;
-}
 
 /** The message shown under the staff after the last event of the session. */
 export function feedbackFor(event: SessionEvent, naming: NamingSystem): Feedback {

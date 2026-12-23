@@ -22,8 +22,9 @@ export const feedback = (page: Page): Locator => page.locator('[aria-live="polit
 export const pianoKeys = (page: Page): Locator =>
   page.getByRole('group', { name: 'Tastiera' }).getByRole('button');
 
-export async function openApp(page: Page): Promise<void> {
-  await page.goto('./');
+/** Opens the note-reading exercise. */
+export async function openNoteReading(page: Page): Promise<void> {
+  await page.goto('./#/lettura-note');
   await expect(staff(page).locator('.vf-stavenote').first()).toBeVisible();
 }
 

@@ -1,0 +1,28 @@
+.feedback {
+  min-height: 28px;
+  margin: 14px 0 16px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.feedback[data-tone='correct'] {
+  color: var(--ok);
+}
+
+.feedback[data-tone='wrong'] {
+  color: var(--err);
+}
+
+.feedback[data-tone='complete'] {
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .feedback {
+    margin-block: 10px;
+    font-size: 16px;
+  }
+}
