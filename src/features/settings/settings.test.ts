@@ -8,6 +8,7 @@ describe('sanitizeSettings', () => {
       sanitizeSettings({
         clef: 'alto',
         ledgerLines: 2,
+        maxReadingSignature: 5,
         naming: 'letter',
         sound: false,
         microphone: true,
@@ -24,6 +25,7 @@ describe('sanitizeSettings', () => {
     ).toEqual({
       clef: 'alto',
       ledgerLines: 2,
+      maxReadingSignature: 5,
       naming: 'letter',
       sound: false,
       microphone: true,
@@ -45,6 +47,7 @@ describe('sanitizeSettings', () => {
         clef: 'tenor',
         ledgerLines: 5,
         accidentals: 'yes',
+        maxReadingSignature: 1,
         microphone: 1,
         keyMode: 'dorian',
         maxSignatureAccidentals: 4,

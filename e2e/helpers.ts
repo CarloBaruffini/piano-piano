@@ -28,6 +28,11 @@ export async function openNoteReading(page: Page): Promise<void> {
   await expect(staff(page).locator('.vf-stavenote').first()).toBeVisible();
 }
 
+/** Unfolds the settings that are hidden on narrow screens. */
+export async function openMoreSettings(page: Page, isMobile: boolean): Promise<void> {
+  if (isMobile) await page.getByText('Altre impostazioni').click();
+}
+
 /** Pitch class of the note to play, exposed by the staff for tests. */
 export async function currentPitchClass(page: Page): Promise<number> {
   const value = await staff(page).getAttribute('data-current-pitch-class');

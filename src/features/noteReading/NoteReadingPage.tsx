@@ -41,10 +41,10 @@ export function NoteReadingPage() {
     [],
   );
 
-  const { clef, ledgerLines, accidentals } = settings;
+  const { clef, ledgerLines, accidentals, maxReadingSignature: maxSignature } = settings;
   const options = useMemo<NoteReadingOptions>(
-    () => ({ clef, ledgerLines, accidentals }),
-    [clef, ledgerLines, accidentals],
+    () => ({ clef, ledgerLines, accidentals, maxSignature }),
+    [clef, ledgerLines, accidentals, maxSignature],
   );
 
   // The app stays silent while the microphone listens, or it would hear itself.
@@ -62,7 +62,8 @@ export function NoteReadingPage() {
     if (
       next.clef !== clef ||
       next.ledgerLines !== ledgerLines ||
-      next.accidentals !== accidentals
+      next.accidentals !== accidentals ||
+      next.maxSignature !== maxSignature
     ) {
       startRound(next);
     }
@@ -84,13 +85,17 @@ export function NoteReadingPage() {
         <Suspense fallback={<div className={styles.staffPlaceholder} />}>
           <StaffView
             clef={clef}
+            signature={state.signature}
             notes={notes}
-            label={t.staff.label(clef, position, state.notes.length)}
+            barLength={state.barLength}
+            label={t.staff.label(clef, state.signature, position, state.notes.length)}
           />
         </Suspense>
       </div>
 
-      <FeedbackLine feedback={feedback} />
+      <div className={maxSignature === 0 ? undefined : styles.ruleSlot}>
+        <FeedbackLine feedback={feedback} />
+      </div>
 
       <MicrophonePanel microphone={microphone} naming={settings.naming} />
 
@@ -127,10 +132,11 @@ export function NoteReadingPage() {
 }
 
 function pickRoundOptions(patch: Partial<Settings>): Partial<NoteReadingOptions> {
-  const { clef, ledgerLines, accidentals } = patch;
+  const { clef, ledgerLines, accidentals, maxReadingSignature: maxSignature } = patch;
   return {
     ...(clef !== undefined && { clef }),
     ...(ledgerLines !== undefined && { ledgerLines }),
     ...(accidentals !== undefined && { accidentals }),
+    ...(maxSignature !== undefined && { maxSignature }),
   };
 }

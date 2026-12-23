@@ -14,6 +14,7 @@ import {
   pitchClassOfMidi,
   pitchFromDiatonicIndex,
   spellingsOfPitchClass,
+  soundingOctave,
 } from './pitch';
 
 describe('parsePitch / formatPitch', () => {
@@ -126,5 +127,13 @@ describe('nearestMidi', () => {
     expect(nearestMidi(2, 60)).toBe(62);
     expect(nearestMidi(0, 60)).toBe(60);
     expect(nearestMidi(6, 60)).toBe(66);
+  });
+});
+
+describe('soundingOctave', () => {
+  it('is the octave of the key, also when the letter belongs to the next one', () => {
+    expect(['C4', 'B4', 'Cb5', 'B#4'].map((text) => soundingOctave(parsePitch(text)))).toEqual([
+      4, 4, 4, 5,
+    ]);
   });
 });

@@ -26,6 +26,7 @@ The UI is in Italian; code and docs use the English terms below.
 | Tasto bianco / nero                         | White / black key                | —                                                      |
 | Durata (semibreve, minima, semiminima…)     | Duration (whole, half, quarter…) | —                                                      |
 | Metronomo                                   | Metronome                        | —                                                      |
+| Stanghetta                                  | Bar line                         | `BarNote` (VexFlow)                                    |
 | Armatura di chiave                          | Key signature                    | `KeySignature` (sharps > 0, flats < 0)                 |
 | Tonalità                                    | Key                              | `tonicOf(signature, mode)`                             |
 | Modo maggiore / minore                      | Major / minor mode               | `KeyMode`                                              |

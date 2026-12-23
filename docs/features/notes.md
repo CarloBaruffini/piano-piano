@@ -55,7 +55,7 @@ They are written in `src/features/topicLinks/links.ts`. An exercise lists its to
 
 | Exercise           | Topics                                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Lettura delle note | Le chiavi musicali; Il grande pentagramma; Le alterazioni                                                                |
+| Lettura delle note | Le chiavi musicali; Il grande pentagramma; Le alterazioni; Tonalità e armatura di chiave                                 |
 | Suona la scala     | Toni e semitoni; Le scale maggiori; La scala minore naturale; La scala minore armonica e la scala minore melodica        |
 | Tonalità           | Tonalità e armatura di chiave; Tonalità maggiori e relative minori                                                       |
 | Armatura di chiave | Tonalità e armatura di chiave; La quinta giusta e il circolo delle quinte; Il circolo delle quinte delle tonalità minori |

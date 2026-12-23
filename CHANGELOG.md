@@ -13,11 +13,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rewrote the app in React + TypeScript with the same features as the prototype.
 - The music font and UI fonts are bundled with the app: no external CDN is needed.
 - Screens open from the top, and coming back to one restores its scroll position.
+- Note reading: on phones the less used settings are folded, so the staff and the piano fit on one screen.
 - Average response time uses the Italian decimal comma (e.g. 2,4 s).
 
 ### Added
 
 - Home page to choose an exercise; note reading is now at `#/lettura-note`.
+- Note reading: "Armatura" writes the notes in two bars after a key signature, with natural signs and
+  accidentals that last until the bar line. Mistakes recall the rule that was forgotten.
 - New exercise "Suona la scala": play major, natural, harmonic and melodic minor scales note by note, on a
   piano that starts from the tonic or on a real instrument. The notes appear on the staff with their degrees
   and the tones and semitones between them.

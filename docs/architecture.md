@@ -24,8 +24,8 @@ src/
   notation/     VexFlow adapter with <StaffView> (notes), <KeySignatureView>, <BarView> (signature
                 and notes) and <ScaleView> (a scale while it is played). The only place that imports
                 vexflow
-  components/   Presentational UI: ExerciseLayout, FeedbackLine, Piano, KeyPicker, KeyNamePicker,
-                ZoomableImage…
+  components/   Presentational UI: ExerciseLayout, FeedbackLine, MoreSettings, Piano, KeyPicker,
+                KeyNamePicker, ZoomableImage…
   features/     Screens and their hooks; wire core + input + audio + notation + stores together
     home/         The home page: a card for the notes, then one per exercise
     keyPractice/  Results store, statistics, settings, feedback and rules shared by the exercises

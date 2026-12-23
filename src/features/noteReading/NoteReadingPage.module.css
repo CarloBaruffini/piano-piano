@@ -6,11 +6,30 @@
   margin-bottom: 18px;
 }
 
+@media (max-width: 520px) {
+  .settings {
+    gap: 8px 22px;
+    margin-bottom: 12px;
+  }
+}
+
 .staffPlaceholder {
   min-height: 235px;
   background: var(--paper);
   border: 1px solid var(--paper-line);
   border-radius: var(--radius-lg);
+}
+
+/* Rules about accidentals take two lines on a phone: the piano does not move under the finger. */
+.ruleSlot {
+  display: grid;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ruleSlot {
+    min-height: 68px;
+  }
 }
 
 .stats {

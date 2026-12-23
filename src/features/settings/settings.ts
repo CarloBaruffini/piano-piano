@@ -4,6 +4,8 @@ import type { KeyExerciseMode } from '@/core/exercises/keySignature';
 import { KEY_EXERCISE_MODES } from '@/core/exercises/keySignature';
 import type { BarMode } from '@/core/exercises/majorOrMinor';
 import { BAR_MODES } from '@/core/exercises/majorOrMinor';
+import type { MaxSignature } from '@/core/exercises/noteReading';
+import { MAX_SIGNATURE_OPTIONS } from '@/core/exercises/noteReading';
 import type { ScaleMode } from '@/core/exercises/scales';
 import { SCALE_MODES } from '@/core/exercises/scales';
 import type { WritingMode } from '@/core/exercises/signatureWriting';
@@ -16,6 +18,8 @@ export interface Settings {
   readonly clef: Clef;
   readonly ledgerLines: LedgerLines;
   readonly accidentals: boolean;
+  /** Note reading: largest number of sharps or flats in the key signature, 0 for no signature. */
+  readonly maxReadingSignature: MaxSignature;
   readonly naming: NamingSystem;
   readonly showKeyNames: boolean;
   readonly sound: boolean;
@@ -45,6 +49,7 @@ export const DEFAULT_SETTINGS: Settings = {
   clef: 'treble',
   ledgerLines: 1,
   accidentals: false,
+  maxReadingSignature: 0,
   naming: 'solfege',
   showKeyNames: true,
   sound: true,
@@ -75,6 +80,9 @@ export function sanitizeSettings(stored: unknown): Partial<Settings> {
   if (isOneOf(LEDGER_LINE_OPTIONS, data.ledgerLines)) result.ledgerLines = data.ledgerLines;
   if (isOneOf(NAMING_SYSTEMS, data.naming)) result.naming = data.naming;
   if (typeof data.accidentals === 'boolean') result.accidentals = data.accidentals;
+  if (isOneOf(MAX_SIGNATURE_OPTIONS, data.maxReadingSignature)) {
+    result.maxReadingSignature = data.maxReadingSignature;
+  }
   if (typeof data.showKeyNames === 'boolean') result.showKeyNames = data.showKeyNames;
   if (typeof data.sound === 'boolean') result.sound = data.sound;
   if (typeof data.microphone === 'boolean') result.microphone = data.microphone;

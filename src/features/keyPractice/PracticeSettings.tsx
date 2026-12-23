@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
 
+import { MoreSettings } from '@/components/MoreSettings';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import type { MaxAccidentals } from '@/core/exercises/keyPractice';
 import { MAX_ACCIDENTALS_OPTIONS, SIGNATURE_CLEFS } from '@/core/exercises/keyPractice';
@@ -35,9 +35,6 @@ const namingOptions = NAMING_SYSTEMS.map((value) => ({
   label: t.settings.namingOptions[value],
 }));
 
-/** From this width the settings leave room for the staff and the answers on one screen. */
-const WIDE_SCREEN = '(min-width: 640px)';
-
 /**
  * The settings of a key exercise. On narrow screens only the mode is always visible, so that
  * the staff and the answers can be seen together.
@@ -50,47 +47,34 @@ export function PracticeSettings({
   onChange,
   children,
 }: PracticeSettingsProps) {
-  const [wide] = useState(() => window.matchMedia(WIDE_SCREEN).matches);
-
-  const otherSettings = (
-    <>
-      <SegmentedControl
-        label={t.keyPractice.maxAccidentals}
-        options={maxAccidentalsOptions}
-        value={maxAccidentals}
-        onChange={onMaxAccidentalsChange}
-      />
-      <SegmentedControl
-        label={t.settings.clef}
-        options={clefOptions}
-        value={settings.signatureClef}
-        onChange={(signatureClef) => {
-          onChange({ signatureClef });
-        }}
-      />
-      <SegmentedControl
-        label={t.settings.naming}
-        options={namingOptions}
-        value={settings.naming}
-        onChange={(naming) => {
-          onChange({ naming });
-        }}
-      />
-      {children}
-    </>
-  );
-
   return (
     <section className={styles.settings} aria-label={t.settings.label}>
       {mode}
-      {wide ? (
-        otherSettings
-      ) : (
-        <details className={styles.more}>
-          <summary className={styles.moreSummary}>{t.keyPractice.moreSettings}</summary>
-          <div className={styles.moreContent}>{otherSettings}</div>
-        </details>
-      )}
+      <MoreSettings label={t.settings.more}>
+        <SegmentedControl
+          label={t.keyPractice.maxAccidentals}
+          options={maxAccidentalsOptions}
+          value={maxAccidentals}
+          onChange={onMaxAccidentalsChange}
+        />
+        <SegmentedControl
+          label={t.settings.clef}
+          options={clefOptions}
+          value={settings.signatureClef}
+          onChange={(signatureClef) => {
+            onChange({ signatureClef });
+          }}
+        />
+        <SegmentedControl
+          label={t.settings.naming}
+          options={namingOptions}
+          value={settings.naming}
+          onChange={(naming) => {
+            onChange({ naming });
+          }}
+        />
+        {children}
+      </MoreSettings>
     </section>
   );
 }

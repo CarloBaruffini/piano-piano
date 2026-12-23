@@ -6,13 +6,13 @@ import type { NoteReadingOptions, SessionEvent } from '@/core/exercises/noteRead
 import {
   createSession,
   currentNote,
-  generatePitches,
+  generateRound,
   hintPitchClass,
   noteDisplayStates,
   sessionReducer,
 } from '@/core/exercises/noteReading';
 import type { PitchClass } from '@/core/music';
-import { midiInOctave, pitchClass, pitchClassOfMidi } from '@/core/music';
+import { midiInOctave, pitchClass, pitchClassOfMidi, soundingOctave } from '@/core/music';
 import { defaultRandom } from '@/core/random';
 import type { NoteInputEvent } from '@/input';
 import type { StaffViewNote } from '@/notation';
@@ -53,21 +53,23 @@ function flashFor(event: SessionEvent): PianoFlash | null {
  */
 export function useNoteReadingSession({ options, sound, getNoteCount }: NoteReadingSessionArgs) {
   const [state, dispatch] = useReducer(sessionReducer, null, () =>
-    createSession(generatePitches(options, getNoteCount(), defaultRandom), performance.now()),
+    createSession(generateRound(options, getNoteCount(), defaultRandom), performance.now()),
   );
   const recordStreak = useRecordsStore((records) => records.recordStreak);
   const resetRecords = useRecordsStore((records) => records.reset);
+
+  const { signature } = state;
 
   /** Starts a new round, optionally with options that are not committed to state yet. */
   const startRound = useCallback(
     (roundOptions: NoteReadingOptions = options) => {
       dispatch({
         type: 'startRound',
-        pitches: generatePitches(roundOptions, getNoteCount(), defaultRandom),
+        round: generateRound(roundOptions, getNoteCount(), defaultRandom, signature),
         at: performance.now(),
       });
     },
-    [options, getNoteCount],
+    [options, getNoteCount, signature],
   );
 
   useEffect(() => {
@@ -88,7 +90,8 @@ export function useNoteReadingSession({ options, sound, getNoteCount }: NoteRead
   const play = useCallback(
     (event: NoteInputEvent) => {
       if (sound) {
-        const octave = currentNote(state)?.pitch.octave ?? PIANO_OCTAVE;
+        const note = currentNote(state);
+        const octave = note ? soundingOctave(note.pitch) : PIANO_OCTAVE;
         audioEngine.playNote(midiInOctave(pitchClassOfMidi(event.midi), octave));
       }
       dispatch({ type: 'answer', midi: event.midi, at: event.time });
@@ -107,6 +110,7 @@ export function useNoteReadingSession({ options, sound, getNoteCount }: NoteRead
     const states = noteDisplayStates({ notes: roundNotes, currentIndex });
     return roundNotes.map((note, index) => ({
       pitch: note.pitch,
+      sign: note.sign,
       state: states[index] ?? 'pending',
     }));
   }, [roundNotes, currentIndex]);

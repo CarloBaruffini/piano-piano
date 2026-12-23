@@ -20,11 +20,21 @@ describe('feedbackFor', () => {
 
   it('names the key played, and the expected note once the hint is due', () => {
     const expected = parsePitch('G4');
-    expect(feedbackFor({ kind: 'wrong', expected, played: 1, hint: false }, 'letter').text).toBe(
-      '✗ Hai suonato C♯/D♭ — riprova',
+    expect(
+      feedbackFor({ kind: 'wrong', expected, played: 1, rule: null, hint: false }, 'letter').text,
+    ).toBe('✗ Hai suonato C♯/D♭ — riprova');
+    expect(
+      feedbackFor({ kind: 'wrong', expected, played: 9, rule: null, hint: true }, 'solfege').text,
+    ).toBe('✗ Hai suonato La — la nota è Sol');
+  });
+
+  it('recalls the rule about accidentals that was forgotten', () => {
+    const wrong = { kind: 'wrong', expected: parsePitch('F#4'), played: 5 } as const;
+    expect(feedbackFor({ ...wrong, rule: 'signature', hint: false }, 'solfege').text).toBe(
+      '✗ Hai suonato Fa — controlla l’armatura di chiave',
     );
-    expect(feedbackFor({ kind: 'wrong', expected, played: 9, hint: true }, 'solfege').text).toBe(
-      '✗ Hai suonato La — la nota è Sol',
+    expect(feedbackFor({ ...wrong, rule: 'signature', hint: true }, 'solfege').text).toBe(
+      '✗ Hai suonato Fa — la nota è Fa♯',
     );
   });
 
