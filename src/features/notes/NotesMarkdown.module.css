@@ -1,0 +1,90 @@
+.text {
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.text > * {
+  margin: 0 0 16px;
+}
+
+/* Comfortable lines of text; tables and pictures use the whole width. */
+.text > :is(p, ul, ol) {
+  max-width: 68ch;
+}
+
+.text :is(ul, ol) {
+  padding-left: 22px;
+}
+
+.text li + li {
+  margin-top: 6px;
+}
+
+.text strong {
+  font-weight: 600;
+}
+
+.table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* The right edge is shaded while there are columns to scroll to: the first layer moves with them and
+     covers the shade at the end. */
+  background:
+    linear-gradient(to left, var(--surface) 50%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--line), transparent) right / 24px 100% no-repeat scroll,
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.table table {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.45;
+  border-collapse: collapse;
+}
+
+.table :is(th, td) {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table .sign {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+/*
+ * On a phone, columns as wide as their text (up to a readable measure) scroll sideways instead of
+ * shrinking, and the first one stays in sight to tell the rows apart.
+ */
+@media (max-width: 720px) {
+  .table table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .table :is(th, td) {
+    max-width: 240px;
+    padding: 10px 12px;
+  }
+
+  .table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    max-width: 130px;
+    background: var(--surface);
+  }
+}

@@ -23,6 +23,7 @@ import {
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
+import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
 
 import { accidentalList, feedbackFor } from './feedback';
@@ -124,6 +125,8 @@ export function SignatureWritingPage() {
           resetProgress(keyModesOf(settings.writingMode));
         }}
       />
+
+      <RelatedTopics exercise="signatureWriting" />
     </ExerciseLayout>
   );
 }

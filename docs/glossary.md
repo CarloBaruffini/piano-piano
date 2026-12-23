@@ -36,6 +36,8 @@ The UI is in Italian; code and docs use the English terms below.
 | Battuta                                     | Bar                              | `BarView`, `BarQuestion`                               |
 | Relativa minore / maggiore                  | Relative minor / major           | `'relative'`                                           |
 | Circolo delle quinte                        | Circle of fifths                 | —                                                      |
+| Appunti                                     | Study notes                      | `core/notes`, `NOTES`                                  |
+| Argomento (degli appunti)                   | Topic                            | `NotesTopic`                                           |
 | Spartito                                    | Score / sheet music              | —                                                      |
 | Lettura a prima vista                       | Sight-reading                    | —                                                      |
 | Microfono                                   | Microphone                       | `'microphone'`, `MicrophoneCapture`                    |

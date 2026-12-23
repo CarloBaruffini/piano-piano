@@ -6,7 +6,7 @@ Working agreements for Claude Code (and humans) in this repository.
 
 Piano Piano is a web app of short exercises for piano students, installable as a PWA: note
 reading (random notes on a staff to play on a keyboard), key signatures (name the key, or
-write the signature of a key) and telling a major key from its relative minor in a bar of music. Static site, no backend, deployed to GitHub Pages. Read
+write the signature of a key) and telling a major key from its relative minor in a bar of music. It also shows the owner's study notes. Static site, no backend, deployed to GitHub Pages. Read
 [docs/architecture.md](docs/architecture.md) before changing structure, and the relevant page
 in [docs/features/](docs/features/) before changing behaviour. Future work is in
 [docs/roadmap.md](docs/roadmap.md).
@@ -81,6 +81,8 @@ Also run `pnpm test:e2e` when UI behaviour changes.
 
 ## Gotchas
 
+- `content/appunti/` is overwritten after every lesson: never edit or format it. If a test about it fails after
+  an update, change `src/features/topicLinks/links.ts` (see [docs/features/notes.md](docs/features/notes.md)).
 - VexFlow 5 draws glyphs as text in the Bravura font: render only after `loadNotationFonts()`
   resolves, otherwise metrics are wrong.
 - VexFlow sets the width of the element it renders into: measure the parent, never the target.

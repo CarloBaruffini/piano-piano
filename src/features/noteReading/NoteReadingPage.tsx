@@ -11,6 +11,7 @@ import { MicrophonePanel, useMicrophoneInput } from '@/features/microphone';
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
+import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
 import { COMPUTER_KEY_LAYOUT, computerKeyLabel, createComputerKeyboardSource } from '@/input';
 
@@ -141,6 +142,8 @@ export function NoteReadingPage() {
       <p className={styles.keyboardHint}>
         {t.keyboardHint} {KEYBOARD_HINT}
       </p>
+
+      <RelatedTopics exercise="noteReading" />
     </ExerciseLayout>
   );
 }
