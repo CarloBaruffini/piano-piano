@@ -5,6 +5,7 @@ installed as an app (PWA) and works offline.
 
 - **Note reading:** random notes on a staff (treble, bass or alto clef), to play on a piano keyboard on
   screen, with the computer keyboard or on a real instrument through the microphone.
+- **Scales:** play major and minor scales (natural, harmonic, melodic) note by note, in the same ways.
 - **Key signatures:** recognise the major key, its relative minor or both at a glance.
 - **Writing signatures:** from a key, enter its accidentals in order.
 - **Major or minor?** From a bar of music, tell a major key from its relative minor.

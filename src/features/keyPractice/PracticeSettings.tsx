@@ -18,6 +18,8 @@ export interface PracticeSettingsProps {
   /** Settings shared by the key exercises. */
   readonly settings: Pick<Settings, 'signatureClef' | 'naming'>;
   readonly onChange: (patch: Partial<Pick<Settings, 'signatureClef' | 'naming'>>) => void;
+  /** Controls that only one exercise has, after the shared ones. */
+  readonly children?: ReactNode;
 }
 
 const maxAccidentalsOptions = MAX_ACCIDENTALS_OPTIONS.map((value) => ({
@@ -46,6 +48,7 @@ export function PracticeSettings({
   onMaxAccidentalsChange,
   settings,
   onChange,
+  children,
 }: PracticeSettingsProps) {
   const [wide] = useState(() => window.matchMedia(WIDE_SCREEN).matches);
 
@@ -73,6 +76,7 @@ export function PracticeSettings({
           onChange({ naming });
         }}
       />
+      {children}
     </>
   );
 

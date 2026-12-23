@@ -18,6 +18,8 @@ describe('sanitizeSettings', () => {
         maxWrittenAccidentals: 7,
         barMode: 'mixed',
         maxBarAccidentals: 5,
+        scaleMode: 'melodic',
+        maxScaleAccidentals: 7,
       }),
     ).toEqual({
       clef: 'alto',
@@ -32,6 +34,8 @@ describe('sanitizeSettings', () => {
       maxWrittenAccidentals: 7,
       barMode: 'mixed',
       maxBarAccidentals: 5,
+      scaleMode: 'melodic',
+      maxScaleAccidentals: 7,
     });
   });
 
@@ -49,6 +53,8 @@ describe('sanitizeSettings', () => {
         maxWrittenAccidentals: 2,
         barMode: 'major',
         maxBarAccidentals: '3',
+        scaleMode: 'minor',
+        maxScaleAccidentals: 0,
         foo: 1,
       }),
     ).toEqual({});

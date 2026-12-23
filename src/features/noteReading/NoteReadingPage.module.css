@@ -6,13 +6,6 @@
   margin-bottom: 18px;
 }
 
-.toggles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding-bottom: 6px;
-}
-
 .staffPlaceholder {
   min-height: 235px;
   background: var(--paper);
@@ -33,17 +26,4 @@
   justify-content: center;
   gap: 10px;
   margin-top: 16px;
-}
-
-.keyboardHint {
-  margin-top: 18px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-@media (hover: none), (pointer: coarse) {
-  .keyboardHint {
-    display: none;
-  }
 }

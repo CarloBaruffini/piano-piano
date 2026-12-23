@@ -1,11 +1,5 @@
-import type { Accidental, Clef, KeyMode, KeySignature, Letter, Pitch } from '@/core/music';
-import {
-  CLEF_BOTTOM_LINE,
-  accidentalInSignature,
-  diatonicIndex,
-  pitchFromDiatonicIndex,
-  tonicOf,
-} from '@/core/music';
+import type { Clef, KeyMode, KeySignature, Pitch } from '@/core/music';
+import { centredIndex, pitchInKey, tonicOf } from '@/core/music';
 
 /**
  * How the notes of a bar show its key:
@@ -81,9 +75,6 @@ export const BAR_RHYTHM: readonly NoteDuration[] = [
   'quarter',
 ];
 
-/** Steps from the bottom line to the middle one. */
-const MIDDLE_LINE = 4;
-
 /** Writes a pattern of {@link BAR_PATTERNS} in a key, in the octave closest to the middle of the staff. */
 export function buildBar(
   signature: KeySignature,
@@ -98,18 +89,7 @@ export function buildBar(
   const steps = notes.map(({ step }) => step);
   const middleStep = (Math.min(...steps) + Math.max(...steps)) / 2;
 
-  const { letter } = tonicOf(signature, mode);
-  const lowestTonic = diatonicIndex({ letter, accidental: 0, octave: 0 });
-  const middle = CLEF_BOTTOM_LINE[clef] + MIDDLE_LINE;
-  const tonic = lowestTonic + 7 * Math.round((middle - middleStep - lowestTonic) / 7);
+  const tonic = centredIndex(clef, tonicOf(signature, mode).letter, middleStep);
 
-  return notes.map(({ step, raised }) => {
-    const pitch = pitchFromDiatonicIndex(tonic + step);
-    return { ...pitch, accidental: alter(signature, pitch.letter, raised) };
-  });
-}
-
-/** The accidental of a letter in a signature, a semitone higher when `raised`. */
-function alter(signature: KeySignature, letter: Letter, raised: boolean): Accidental {
-  return (accidentalInSignature(signature, letter) + (raised ? 1 : 0)) as Accidental;
+  return notes.map(({ step, raised }) => pitchInKey(signature, tonic + step, raised));
 }

@@ -8,6 +8,7 @@ import {
   midiInOctave,
   midiNumber,
   midiOfFrequency,
+  nearestMidi,
   parsePitch,
   pitchClass,
   pitchClassOfMidi,
@@ -116,5 +117,14 @@ describe('midiOfFrequency', () => {
     expect(Math.round(midiOfFrequency(445))).toBe(69);
     expect(Math.round(midiOfFrequency(452))).toBe(69);
     expect(Math.round(midiOfFrequency(455))).toBe(70);
+  });
+});
+
+describe('nearestMidi', () => {
+  it('finds the closest octave of a pitch class', () => {
+    expect(nearestMidi(11, 60)).toBe(59);
+    expect(nearestMidi(2, 60)).toBe(62);
+    expect(nearestMidi(0, 60)).toBe(60);
+    expect(nearestMidi(6, 60)).toBe(66);
   });
 });

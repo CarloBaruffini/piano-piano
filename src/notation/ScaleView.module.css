@@ -1,0 +1,30 @@
+.card {
+  composes: card from './StaffView.module.css';
+}
+
+.cursor {
+  composes: cursor from './StaffView.module.css';
+}
+
+.target {
+  position: relative;
+  z-index: 1;
+  /* Reserve the rendered height (see scaleHeight) to avoid a layout shift. */
+  min-height: 193px;
+}
+
+@container (width < 480px) {
+  .target {
+    min-height: 179px;
+  }
+
+  /* As wide as the space of a note, not more. */
+  .cursor {
+    width: 34px;
+    margin-left: -17px;
+  }
+}
+
+.target :global(svg) {
+  display: block;
+}

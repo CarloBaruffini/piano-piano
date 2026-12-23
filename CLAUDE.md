@@ -5,7 +5,7 @@ Working agreements for Claude Code (and humans) in this repository.
 ## Project
 
 Piano Piano is a web app of short exercises for piano students, installable as a PWA: note
-reading (random notes on a staff to play on a keyboard), key signatures (name the key, or
+reading (random notes on a staff to play on a keyboard), scales to play from their name, key signatures (name the key, or
 write the signature of a key) and telling a major key from its relative minor in a bar of music. It also shows the owner's study notes. Static site, no backend, deployed to GitHub Pages. Read
 [docs/architecture.md](docs/architecture.md) before changing structure, and the relevant page
 in [docs/features/](docs/features/) before changing behaviour. Future work is in
@@ -54,7 +54,8 @@ Also run `pnpm test:e2e` when UI behaviour changes.
   randomness.
 - Components: Testing Library, testing behaviour (roles, labels), not markup details.
 - End-to-end tests live in `e2e/`. The staff exposes the expected answer as
-  `data-current-pitch-class` on `[data-testid="staff"]` (note reading), `data-accidentals` on
+  `data-current-pitch-class` on `[data-testid="staff"]` (note reading) and `[data-testid="scale"]`
+  (scales), `data-accidentals` on
   `[data-testid="key-signature"]` or `data-signature` and `data-notes` on `[data-testid="bar"]`, so
   tests can give the right answer.
 - Audio analysis is tested with synthetic signals (`src/test/signals.ts`) in unit tests, and with

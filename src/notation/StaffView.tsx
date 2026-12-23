@@ -5,6 +5,7 @@ import { pitchClass } from '@/core/music';
 
 import { loadNotationFonts } from './fonts';
 import { renderStaff } from './renderStaff';
+import { placeCursor } from './staffCursor';
 import styles from './StaffView.module.css';
 import { useElementWidth } from './useElementWidth';
 
@@ -57,13 +58,7 @@ export function StaffView({ clef, notes, label }: StaffViewProps) {
       notes: notes.map((note) => ({ pitch: note.pitch, color: STAFF_NOTE_COLORS[note.state] })),
     });
 
-    const center = layout.noteCenters[currentIndex];
-    cursor.hidden = center === undefined;
-    if (center !== undefined) {
-      // Slide forward between notes; jump when a new round starts or on resize.
-      cursor.style.transition = currentIndex > previousIndex.current ? '' : 'none';
-      cursor.style.left = `${center}px`;
-    }
+    placeCursor(cursor, layout.noteCenters[currentIndex], currentIndex > previousIndex.current);
     previousIndex.current = currentIndex;
   }, [width, clef, notes, currentIndex]);
 

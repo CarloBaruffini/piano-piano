@@ -18,6 +18,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Home page to choose an exercise; note reading is now at `#/lettura-note`.
+- New exercise "Suona la scala": play major, natural, harmonic and melodic minor scales note by note, on a
+  piano that starts from the tonic or on a real instrument. The notes appear on the staff with their degrees
+  and the tones and semitones between them.
 - New exercise "Tonalità": recognise the major key, the relative minor or both from the key signature.
   Signatures that are missed or slow come up more often, and mistakes are explained.
 - New exercise "Armatura di chiave": from a major or minor key, write its accidentals in order.

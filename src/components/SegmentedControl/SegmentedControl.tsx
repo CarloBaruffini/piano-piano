@@ -28,7 +28,12 @@ export function SegmentedControl<T extends string | number>({
       <span className={styles.label} id={labelId}>
         {label}
       </span>
-      <div className={styles.options} role="group" aria-labelledby={labelId}>
+      <div
+        className={styles.options}
+        role="group"
+        aria-labelledby={labelId}
+        data-many={options.length > 4 ? true : undefined}
+      >
         {options.map((option) => (
           <button
             key={option.value}

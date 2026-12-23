@@ -1,8 +1,17 @@
 import type { SignatureClef } from '@/core/exercises/keyPractice';
 import type { KeyExerciseMode } from '@/core/exercises/keySignature';
 import type { BarMode } from '@/core/exercises/majorOrMinor';
+import type { ScaleMode } from '@/core/exercises/scales';
 import type { WritingMode } from '@/core/exercises/signatureWriting';
-import type { Clef, KeyMode, KeySignature, LedgerLines, NamingSystem } from '@/core/music';
+import type {
+  Clef,
+  KeyMode,
+  KeySignature,
+  LedgerLines,
+  NamingSystem,
+  ScaleStep,
+  ScaleType,
+} from '@/core/music';
 
 /** All UI strings. Add a sibling file with the same shape to translate the app. */
 export const it = {
@@ -31,6 +40,70 @@ export const it = {
     title: 'Lettura delle note',
     subtitle: 'Leggi la nota evidenziata sul pentagramma e suonala sulla tastiera.',
     description: 'Leggi le note sul pentagramma e suonale sulla tastiera.',
+  },
+  scales: {
+    title: 'Suona la scala',
+    subtitle: 'Suona la scala richiesta, nota per nota.',
+    description: 'Suona le scale maggiori e minori, nota per nota.',
+    modes: {
+      major: 'Maggiori',
+      natural: 'Naturali',
+      harmonic: 'Armoniche',
+      melodic: 'Melodiche',
+      mixed: 'Tutte',
+    } satisfies Record<ScaleMode, string>,
+    /** Name of a scale from its tonic, e.g. "Si minore armonica". */
+    names: {
+      major: (tonic: string) => `${tonic} maggiore`,
+      natural: (tonic: string) => `${tonic} minore naturale`,
+      harmonic: (tonic: string) => `${tonic} minore armonica`,
+      melodic: (tonic: string) => `${tonic} minore melodica`,
+    } satisfies Record<ScaleType, (tonic: string) => string>,
+    staffLabel: (clef: Clef, notes: string) =>
+      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, note suonate: ${notes || 'nessuna'}`,
+    /** Over the staff, between two notes. */
+    steps: { 1: 'S', 2: 'T', 3: '1½' } satisfies Record<ScaleStep, string>,
+    ask: 'Parti dalla tonica e sali fino all’ottava.',
+    askUpAndDown: 'Parti dalla tonica: sali fino all’ottava, poi scendi.',
+    correct: (degree: string, note: string) => `✓ ${degree} grado: ${note}`,
+    turn: '✓ Sei in cima: ora scendi.',
+    wrong: (played: string, rule: string) => `✗ Hai suonato ${played}. ${rule}`,
+    /** What to look at after the first mistake on a note, without naming it. */
+    rules: {
+      tonic: 'La scala parte dalla nota che le dà il nome.',
+      step: (from: string, to: string, step: ScaleStep) =>
+        `Tra ${it.scales.theDegree(from)} e ${it.scales.theDegree(to)} grado c’è ${it.scales.stepNames[step]}.`,
+      harmonic: 'L’armonica alza il VII grado.',
+      melodicUp: 'Salendo, la melodica alza il VI e il VII grado.',
+      melodicDown: 'Scendendo, la melodica torna come la naturale.',
+    },
+    stepNames: {
+      1: 'un semitono',
+      2: 'un tono',
+      3: 'un tono e mezzo',
+    } satisfies Record<ScaleStep, string>,
+    /** "l’VIII" is read "l’ottavo": it is the only one that starts with a vowel. */
+    theDegree: (degree: string) => (degree === 'VIII' ? `l’${degree}` : `il ${degree}`),
+    revealedTonic: (note: string) => `La tonica è ${note}.`,
+    revealed: (degree: string, note: string) =>
+      `${degree === 'VIII' ? 'L’' : 'Il '}${degree} grado è ${note}.`,
+    solved: (scale: string, notes: string) => `✓ ${scale}: ${notes}.`,
+    /** The accidentals of a scale: those of its signature, then the raised degrees. */
+    harmonicNotes: (signature: string, seventh: string) =>
+      signature
+        ? `${signature} e il VII grado alzato, ${seventh}`
+        : `solo il VII grado alzato, ${seventh}`,
+    melodicNotes: (signature: string, sixth: string, seventh: string) =>
+      signature
+        ? `${signature} e, solo salendo, ${sixth} e ${seventh}`
+        : `${sixth} e ${seventh}, solo salendo`,
+    stats: 'Statistiche per scala',
+    statGroups: {
+      major: 'Maggiori',
+      natural: 'Minori naturali',
+      harmonic: 'Minori armoniche',
+      melodic: 'Minori melodiche',
+    } satisfies Record<ScaleType, string>,
   },
   keySignature: {
     title: 'Tonalità',
@@ -87,6 +160,10 @@ export const it = {
       if (signature > 0) return `${count} diesis`;
       return `${count} ${count === 1 ? 'bemolle' : 'bemolli'}`;
     },
+    none: 'nessuna alterazione',
+    /** Notes that a name alone would not make clear, from the name of their letter. */
+    natural: (letter: string) => `${letter}♮`,
+    doubleSharp: (letter: string) => `${letter} doppio diesis`,
     wrong: (picked: string, rule: string) => `✗ Non è ${picked}. ${rule}`,
     /** How to find the major key, without giving it away. */
     majorRule: {
@@ -118,7 +195,6 @@ export const it = {
     clear: 'Svuota',
     staffLabel: (clef: Clef, accidentals: string) =>
       `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${accidentals}`,
-    none: 'nessuna alterazione',
     ask: 'Inserisci le alterazioni in ordine, poi conferma.',
     solved: (key: string, accidentals: string) => `✓ ${key}: ${accidentals}`,
     /** What to look at after the first mistake, without giving the signature away. */
@@ -183,11 +259,6 @@ export const it = {
       frameMajor: (leadingNote: string, tonic: string) =>
         `manca il ${leadingNote}, e la battuta inizia e finisce su ${tonic}.`,
       frameMinor: (tonic: string) => `la battuta inizia e finisce su ${tonic}.`,
-    },
-    /** Raised notes that a name alone would not make clear, from the name of their letter. */
-    raised: {
-      natural: (letter: string) => `${letter}♮`,
-      doubleSharp: (letter: string) => `${letter} doppio diesis`,
     },
     stats: 'Statistiche per armatura',
     statGroups: { major: 'Maggiori', minor: 'Minori' } satisfies Record<KeyMode, string>,

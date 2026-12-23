@@ -32,6 +32,10 @@ The UI is in Italian; code and docs use the English terms below.
 | Tonica                                      | Tonic                            | `tonicOf()`                                            |
 | Sensibile                                   | Leading note                     | `minorLeadingNote()`                                   |
 | Grado alzato                                | Raised degree                    | `raised`                                               |
+| Scala                                       | Scale                            | `ScaleType`                                            |
+| Minore naturale, armonica, melodica         | Natural, harmonic, melodic minor | `'natural'`, `'harmonic'`, `'melodic'`                 |
+| Grado (della scala)                         | Degree                           | `ScaleDegree`                                          |
+| Tono / semitono                             | Tone / semitone                  | `ScaleStep` (in semitones)                             |
 | Alterazione di passaggio                    | Passing accidental               | `'passingNote'`                                        |
 | Battuta                                     | Bar                              | `BarView`, `BarQuestion`                               |
 | Relativa minore / maggiore                  | Relative minor / major           | `'relative'`                                           |

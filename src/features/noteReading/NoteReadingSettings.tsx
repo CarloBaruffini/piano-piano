@@ -1,6 +1,8 @@
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { Toggle } from '@/components/Toggle';
 import { CLEFS, LEDGER_LINE_OPTIONS, NAMING_SYSTEMS } from '@/core/music';
+import type { MicrophoneInput } from '@/features/microphone';
+import { PlayingToggles } from '@/features/playing';
 import type { Settings } from '@/features/settings';
 import { t } from '@/i18n';
 
@@ -8,6 +10,7 @@ import styles from './NoteReadingPage.module.css';
 
 export interface NoteReadingSettingsProps {
   readonly settings: Settings;
+  readonly microphone: MicrophoneInput;
   readonly onChange: (patch: Partial<Settings>) => void;
 }
 
@@ -22,7 +25,7 @@ const namingOptions = NAMING_SYSTEMS.map((value) => ({
 }));
 
 /** The settings bar above the staff. */
-export function NoteReadingSettings({ settings, onChange }: NoteReadingSettingsProps) {
+export function NoteReadingSettings({ settings, microphone, onChange }: NoteReadingSettingsProps) {
   return (
     <section className={styles.settings} aria-label={t.settings.label}>
       <SegmentedControl
@@ -49,7 +52,7 @@ export function NoteReadingSettings({ settings, onChange }: NoteReadingSettingsP
           onChange({ naming });
         }}
       />
-      <div className={styles.toggles}>
+      <PlayingToggles settings={settings} microphone={microphone} onChange={onChange}>
         <Toggle
           label={t.settings.accidentals}
           checked={settings.accidentals}
@@ -57,28 +60,7 @@ export function NoteReadingSettings({ settings, onChange }: NoteReadingSettingsP
             onChange({ accidentals });
           }}
         />
-        <Toggle
-          label={t.settings.showKeyNames}
-          checked={settings.showKeyNames}
-          onChange={(showKeyNames) => {
-            onChange({ showKeyNames });
-          }}
-        />
-        <Toggle
-          label={t.settings.sound}
-          checked={settings.sound}
-          onChange={(sound) => {
-            onChange({ sound });
-          }}
-        />
-        <Toggle
-          label={t.settings.microphone}
-          checked={settings.microphone}
-          onChange={(microphone) => {
-            onChange({ microphone });
-          }}
-        />
-      </div>
+      </PlayingToggles>
     </section>
   );
 }

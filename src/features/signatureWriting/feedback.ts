@@ -4,16 +4,10 @@ import type {
   WritingQuestion,
   WritingSessionState,
 } from '@/core/exercises/signatureWriting';
-import type { NamingSystem, Spelling } from '@/core/music';
+import type { NamingSystem } from '@/core/music';
 import { signatureAccidentals, spellingName } from '@/core/music';
-import { keyName, tonicName } from '@/features/keyPractice';
+import { accidentalList, keyName, tonicName } from '@/features/keyPractice';
 import { t } from '@/i18n';
-
-/** `Fa♯, Do♯`, or "nessuna alterazione". */
-export function accidentalList(accidentals: readonly Spelling[], naming: NamingSystem): string {
-  if (accidentals.length === 0) return t.signatureWriting.none;
-  return accidentals.map((accidental) => spellingName(accidental, naming)).join(', ');
-}
 
 /** How to find the number of accidentals of a key, without telling it. */
 function countRule({ signature, mode }: WritingQuestion, naming: NamingSystem): string {

@@ -8,6 +8,12 @@ import type { ExerciseId } from '@/features/navigation';
  */
 export const TOPICS_BY_EXERCISE: Record<ExerciseId, readonly string[]> = {
   noteReading: ['Le chiavi musicali', 'Il grande pentagramma', 'Le alterazioni'],
+  scales: [
+    'Toni e semitoni',
+    'Le scale maggiori',
+    'La scala minore naturale',
+    'La scala minore armonica e la scala minore melodica',
+  ],
   keySignature: ['Tonalità e armatura di chiave', 'Tonalità maggiori e relative minori'],
   signatureWriting: [
     'Tonalità e armatura di chiave',

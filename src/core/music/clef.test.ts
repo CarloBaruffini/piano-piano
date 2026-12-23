@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Clef, LedgerLines } from './clef';
-import { CLEF_BOTTOM_LINE, rangeBounds, readingRange } from './clef';
-import { formatPitch, parsePitch, diatonicIndex } from './pitch';
+import { CLEF_BOTTOM_LINE, centredIndex, rangeBounds, readingRange } from './clef';
+import { diatonicIndex, formatPitch, parsePitch, pitchFromDiatonicIndex } from './pitch';
 
 describe('CLEF_BOTTOM_LINE', () => {
   it.each([
@@ -31,5 +31,15 @@ describe('readingRange', () => {
   it.each(cases)('%s clef with %i ledger lines spans %s–%s', (clef, ledgerLines, low, high) => {
     const [lowest, highest] = rangeBounds(readingRange(clef, ledgerLines));
     expect([formatPitch(lowest), formatPitch(highest)]).toEqual([low, high]);
+  });
+});
+
+describe('centredIndex', () => {
+  it('picks the octave closest to the middle of the staff', () => {
+    const lowest = (clef: Clef, letter: 0 | 6) =>
+      formatPitch(pitchFromDiatonicIndex(centredIndex(clef, letter, 3.5)));
+    expect(lowest('treble', 0)).toBe('C4');
+    expect(lowest('treble', 6)).toBe('B4');
+    expect(lowest('bass', 0)).toBe('C3');
   });
 });
