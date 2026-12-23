@@ -8,6 +8,7 @@ import { KeySignaturePage } from '@/features/keySignature';
 import { MajorOrMinorPage } from '@/features/majorOrMinor';
 import { PATHS, notesPath } from '@/features/navigation';
 import { NoteReadingPage } from '@/features/noteReading';
+import { ScalesPage } from '@/features/scales';
 import { SignatureWritingPage } from '@/features/signatureWriting';
 
 // The notes come with a Markdown renderer: load them in their own chunk when they are opened.
@@ -45,6 +46,7 @@ const router = createHashRouter([
       { path: PATHS.notes, element: <NotesIndexPage /> },
       { path: notesPath(':slug'), element: <NotesTopicPage /> },
       { path: PATHS.noteReading, element: <NoteReadingPage /> },
+      { path: PATHS.scales, element: <ScalesPage /> },
       { path: PATHS.keySignature, element: <KeySignaturePage /> },
       { path: PATHS.signatureWriting, element: <SignatureWritingPage /> },
       { path: PATHS.majorOrMinor, element: <MajorOrMinorPage /> },

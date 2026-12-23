@@ -6,7 +6,9 @@ the microphone ([microphone-input.md](microphone-input.md)).
 
 Address: `#/lettura-note`, from the home page. Leaving the page releases the microphone.
 
-Code: `src/core/exercises/noteReading/` (rules), `src/features/noteReading/` (screen).
+Code: `src/core/exercises/noteReading/` (rules), `src/features/noteReading/` (screen),
+`src/features/playing/` (computer keyboard, microphone and their switches, shared with
+[scales](scales.md)).
 
 ## Settings
 

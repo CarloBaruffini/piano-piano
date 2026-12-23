@@ -17,6 +17,7 @@ import {
   KeyStats,
   PracticeSettings,
   PracticeStaff,
+  accidentalList,
   keyName,
   tonicName,
 } from '@/features/keyPractice';
@@ -26,7 +27,7 @@ import { useSettingsStore } from '@/features/settings';
 import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
 
-import { accidentalList, feedbackFor } from './feedback';
+import { feedbackFor } from './feedback';
 import { useWritingProgressStore } from './progressStore';
 import styles from './SignatureWritingPage.module.css';
 import { useSignatureWritingSession } from './useSignatureWritingSession';

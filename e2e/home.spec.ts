@@ -6,6 +6,7 @@ test('opens each exercise from the home page and comes back', async ({ page }) =
 
   for (const name of [
     'Lettura delle note',
+    'Suona la scala',
     'Tonalità',
     'Armatura di chiave',
     'Maggiore o minore?',

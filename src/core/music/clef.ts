@@ -1,4 +1,4 @@
-import type { Pitch } from './pitch';
+import type { Letter, Pitch } from './pitch';
 import { pitchFromDiatonicIndex } from './pitch';
 
 export type Clef = 'treble' | 'bass' | 'alto';
@@ -42,4 +42,17 @@ export function readingRange(clef: Clef, ledgerLines: LedgerLines): DiatonicRang
 /** Lowest and highest natural pitch of a reading range, for display and tests. */
 export function rangeBounds(range: DiatonicRange): readonly [Pitch, Pitch] {
   return [pitchFromDiatonicIndex(range.low), pitchFromDiatonicIndex(range.high)];
+}
+
+/** Steps from the bottom line to the middle one. */
+const MIDDLE_LINE = 4;
+
+/**
+ * Diatonic index of a letter in the octave that brings a group of notes closest to the middle of the
+ * staff. `stepsToCentre` goes from that letter to the centre of the group: 3.5 for the lowest note of
+ * a scale of one octave.
+ */
+export function centredIndex(clef: Clef, letter: Letter, stepsToCentre: number): number {
+  const wanted = CLEF_BOTTOM_LINE[clef] + MIDDLE_LINE - stepsToCentre;
+  return letter + 7 * Math.round((wanted - letter) / 7);
 }

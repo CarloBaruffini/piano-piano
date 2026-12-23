@@ -3,6 +3,7 @@ export const PATHS = {
   home: '/',
   notes: '/appunti',
   noteReading: '/lettura-note',
+  scales: '/scale',
   keySignature: '/tonalita',
   signatureWriting: '/armatura',
   majorOrMinor: '/maggiore-minore',

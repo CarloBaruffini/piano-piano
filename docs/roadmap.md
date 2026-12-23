@@ -12,7 +12,7 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea
 | 1   | Foundation: React + TS + Vite, tooling, CI/CD, docs                          | ✅     | ADRs 0001–0005                                                                                            |
 | 2   | Port the note-reading exercise with feature parity, PWA                      | ✅     | [features/note-reading.md](features/note-reading.md)                                                      |
 | 3   | MIDI keyboard input (Web MIDI API)                                           | 📋     | New `NoteInputSource`. Not supported by Safari / iOS                                                      |
-| 4   | Extended keyboard: 61 or 88 keys, scroll/zoom on mobile, "exact octave" mode | 📋     | `Pitch` already carries the octave                                                                        |
+| 4   | Extended keyboard: 61 or 88 keys, scroll/zoom on mobile, "exact octave" mode | 📋     | `Pitch` already carries the octave, and `Piano` takes any range of keys (ADR 0012)                        |
 | 5   | Grand staff (treble + bass together)                                         | 📋     | Needs a two-stave layout in `notation/`                                                                   |
 | 6   | Metronome                                                                    | 📋     | Look-ahead scheduler on the Web Audio clock                                                               |
 | 7   | Note durations and rhythm reading                                            | 📋     | Builds on the metronome; timing evaluation in `core/`                                                     |
@@ -23,5 +23,6 @@ Status: ✅ done · 🚧 in progress · 📋 planned · 💡 idea
 | 12  | Signature-writing exercise: from the key to its accidentals                  | ✅     | [features/signature-writing.md](features/signature-writing.md), ADR 0009                                  |
 | 13  | "Major or minor?" exercise: tell the relative keys apart from a bar of music | ✅     | [features/major-or-minor.md](features/major-or-minor.md), ADR 0010                                        |
 | 14  | Study notes, linked with the exercises                                       | ✅     | [features/notes.md](features/notes.md), ADR 0011                                                          |
+| 15  | Scale exercise: play major and minor scales note by note                     | ✅     | [features/scales.md](features/scales.md), ADR 0012                                                        |
 | —   | Sampled piano sound                                                          | 💡     | e.g. `smplr`, behind `AudioEngine`                                                                        |
 | —   | English UI translation                                                       | 💡     | Strings are already centralised in `src/i18n/`                                                            |

@@ -1,7 +1,16 @@
 export { createKeyProgressStore } from './createKeyProgressStore';
 export { KeyStats } from './KeyStats';
 export type { KeyStatsItem } from './KeyStats';
-export { keyName, lastAccidentalName, majorRule, signatureShortName, tonicName } from './names';
+export {
+  accidentalList,
+  keyName,
+  lastAccidentalName,
+  majorRule,
+  noteName,
+  raisedName,
+  signatureShortName,
+  tonicName,
+} from './names';
 export { PracticeFeedback } from './PracticeFeedback';
 export { PracticeSettings } from './PracticeSettings';
 export { PracticeStaff } from './PracticeStaff';

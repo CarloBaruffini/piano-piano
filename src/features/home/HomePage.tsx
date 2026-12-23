@@ -10,6 +10,7 @@ import styles from './HomePage.module.css';
 const SCREENS = [
   { path: PATHS.notes, symbol: '¶', text: t.notes },
   { path: PATHS.noteReading, symbol: '♪', text: t.noteReading },
+  { path: PATHS.scales, symbol: '♫', text: t.scales },
   { path: PATHS.keySignature, symbol: '♯♭', text: t.keySignature },
   { path: PATHS.signatureWriting, symbol: '♯♯', text: t.signatureWriting },
   { path: PATHS.majorOrMinor, symbol: '♪♯', text: t.majorOrMinor },

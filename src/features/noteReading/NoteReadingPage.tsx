@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { Button } from '@/components/Button';
@@ -6,14 +6,14 @@ import { ExerciseLayout } from '@/components/ExerciseLayout';
 import { FeedbackLine } from '@/components/FeedbackLine';
 import { Piano } from '@/components/Piano';
 import type { NoteReadingOptions } from '@/core/exercises/noteReading';
-import { midiInOctave } from '@/core/music';
-import { MicrophonePanel, useMicrophoneInput } from '@/features/microphone';
+import { MicrophonePanel } from '@/features/microphone';
 import { PATHS } from '@/features/navigation';
+import { ComputerKeyboardHint, usePlayedNotes } from '@/features/playing';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
 import { RelatedTopics } from '@/features/topicLinks';
 import { t } from '@/i18n';
-import { COMPUTER_KEY_LAYOUT, computerKeyLabel, createComputerKeyboardSource } from '@/input';
+import { computerKeyLabel } from '@/input';
 
 import { feedbackFor } from './feedback';
 import styles from './NoteReadingPage.module.css';
@@ -28,11 +28,6 @@ import { useNoteReadingSession } from './useNoteReadingSession';
 const StaffView = lazy(() =>
   import('@/notation').then((module) => ({ default: module.StaffView })),
 );
-
-/** Octave of the notes played with the on-screen piano (it has a single octave). */
-const SCREEN_PIANO_OCTAVE = 4;
-
-const KEYBOARD_HINT = COMPUTER_KEY_LAYOUT.map((key) => key.label).join(' ');
 
 /** The note-reading exercise: settings, staff, feedback, piano and statistics. */
 export function NoteReadingPage() {
@@ -59,21 +54,10 @@ export function NoteReadingPage() {
     getNoteCount,
   });
   const { play, startRound } = session;
-  const microphone = useMicrophoneInput({ enabled: settings.microphone, onNote: play });
-
-  useEffect(() => {
-    const keyboard = createComputerKeyboardSource();
-    keyboard.start(play);
-    return () => {
-      keyboard.stop();
-    };
-  }, [play]);
+  const microphone = usePlayedNotes({ microphone: settings.microphone, onNote: play });
 
   const changeSettings = (patch: Partial<Settings>) => {
     updateSettings(patch);
-    // Still inside the user's tap: browsers only start audio from a gesture.
-    if (patch.microphone === true) microphone.start();
-    if (patch.microphone === false) microphone.stop();
     const next: NoteReadingOptions = { ...options, ...pickRoundOptions(patch) };
     if (
       next.clef !== clef ||
@@ -94,7 +78,7 @@ export function NoteReadingPage() {
       subtitle={t.noteReading.subtitle}
       back={{ to: PATHS.home, label: t.home.back }}
     >
-      <NoteReadingSettings settings={settings} onChange={changeSettings} />
+      <NoteReadingSettings settings={settings} microphone={microphone} onChange={changeSettings} />
 
       <div ref={staffSlot}>
         <Suspense fallback={<div className={styles.staffPlaceholder} />}>
@@ -115,14 +99,10 @@ export function NoteReadingPage() {
         naming={settings.naming}
         showNames={settings.showKeyNames}
         keyHint={computerKeyLabel}
-        hintPitchClass={session.hint}
+        hint={session.hint}
         flash={session.flash}
-        onPress={(pitchClass) => {
-          play({
-            midi: midiInOctave(pitchClass, SCREEN_PIANO_OCTAVE),
-            source: 'screen',
-            time: performance.now(),
-          });
+        onPress={(midi) => {
+          play({ midi, source: 'screen', time: performance.now() });
         }}
       />
 
@@ -139,9 +119,7 @@ export function NoteReadingPage() {
         <Button onClick={session.resetStats}>{t.actions.resetStats}</Button>
       </div>
 
-      <p className={styles.keyboardHint}>
-        {t.keyboardHint} {KEYBOARD_HINT}
-      </p>
+      <ComputerKeyboardHint />
 
       <RelatedTopics exercise="noteReading" />
     </ExerciseLayout>

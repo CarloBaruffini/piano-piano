@@ -1,18 +1,10 @@
 import type { Feedback } from '@/components/FeedbackLine';
 import type { BarSessionState, KeyEvidence } from '@/core/exercises/majorOrMinor';
 import { evidenceOf } from '@/core/exercises/majorOrMinor';
-import type { KeySignature, NamingSystem, Spelling } from '@/core/music';
-import { letterName, minorLeadingNote, spellingName } from '@/core/music';
-import { keyName, majorRule, tonicName } from '@/features/keyPractice';
+import type { KeySignature, NamingSystem } from '@/core/music';
+import { minorLeadingNote, spellingName } from '@/core/music';
+import { keyName, majorRule, raisedName, tonicName } from '@/features/keyPractice';
 import { t } from '@/i18n';
-
-/** Name of a raised note as it is written on the staff: a natural sign is part of it. */
-function raisedName(note: Spelling, naming: NamingSystem): string {
-  const { natural, doubleSharp } = t.majorOrMinor.raised;
-  if (note.accidental === 0) return natural(letterName(note.letter, naming));
-  if (note.accidental === 2) return doubleSharp(letterName(note.letter, naming));
-  return spellingName(note, naming);
-}
 
 /** What in the bar shows its key. */
 function proofText(evidence: KeyEvidence, signature: KeySignature, naming: NamingSystem): string {

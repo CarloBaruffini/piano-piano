@@ -60,9 +60,6 @@ const PITCH_CLASS_SPELLINGS: readonly (readonly Spelling[])[] = [
   [{ letter: 6, accidental: 0 }],
 ];
 
-/** All twelve pitch classes, from C to B. */
-export const PITCH_CLASSES: readonly PitchClass[] = Array.from({ length: 12 }, (_, pc) => pc);
-
 const mod = (value: number, divisor: number) => ((value % divisor) + divisor) % divisor;
 
 /**
@@ -100,6 +97,12 @@ export function pitchClassOfMidi(midi: number): PitchClass {
 /** MIDI number of a pitch class in the given octave (scientific pitch notation). */
 export function midiInOctave(pitchClassValue: PitchClass, octave: number): number {
   return (octave + 1) * 12 + mod(pitchClassValue, 12);
+}
+
+/** The MIDI number of a pitch class closest to `midi`: at most a tritone away. */
+export function nearestMidi(pitchClassValue: PitchClass, midi: number): number {
+  const up = mod(pitchClassValue - midi, 12);
+  return midi + (up > 6 ? up - 12 : up);
 }
 
 /** Whether the pitch class is played on a black key of the piano. */

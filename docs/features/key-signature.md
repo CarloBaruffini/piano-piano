@@ -6,8 +6,8 @@ recognise a key at a glance from the signature alone.
 Address: `#/tonalita`, from the home page.
 
 Code: `src/core/music/keySignature.ts` (theory), `src/core/exercises/keySignature/` (rules),
-`src/features/keySignature/` (screen). What it shares with [signature writing](signature-writing.md) and
-[major or minor?](major-or-minor.md) is in `keyPractice`, both in `core/exercises/` and in `features/`. Decision record:
+`src/features/keySignature/` (screen). What it shares with [signature writing](signature-writing.md),
+[major or minor?](major-or-minor.md) and [scales](scales.md) is in `keyPractice`, both in `core/exercises/` and in `features/`. Decision record:
 [0008](../decisions/0008-key-signature-practice.md).
 
 ## Modes

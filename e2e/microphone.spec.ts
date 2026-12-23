@@ -9,11 +9,8 @@ import { feedback, openNoteReading } from './helpers';
 const microphoneSwitch = (page: Page) => page.getByRole('switch', { name: 'Microfono' });
 const microphonePanel = (page: Page) => page.getByRole('region', { name: 'Microfono' });
 
-test.beforeEach(async ({ page }) => {
-  await openNoteReading(page);
-});
-
 test('answers with the notes played into the microphone', async ({ page }) => {
+  await openNoteReading(page);
   await microphoneSwitch(page).check({ force: true });
 
   await expect(microphonePanel(page)).toContainText('In ascolto');
@@ -23,7 +20,16 @@ test('answers with the notes played into the microphone', async ({ page }) => {
   await expect(microphonePanel(page)).toContainText('suono dell’app è disattivato');
 });
 
+test('plays a scale into the microphone', async ({ page }) => {
+  await page.goto('./#/scale');
+  await microphoneSwitch(page).check({ force: true });
+  await expect(microphonePanel(page)).toContainText('In ascolto');
+  // A4 is either the tonic or a mistake.
+  await expect(feedback(page)).toHaveText(/^(✓ I grado: La|✗ Hai suonato La)/);
+});
+
 test('asks for a tap to restart the microphone after a reload', async ({ page }) => {
+  await openNoteReading(page);
   await microphoneSwitch(page).check({ force: true });
   await expect(microphonePanel(page)).toContainText('In ascolto');
 

@@ -1,5 +1,5 @@
-import type { KeyMode, KeySignature, NamingSystem } from '@/core/music';
-import { signatureAccidentals, spellingName, tonicOf } from '@/core/music';
+import type { KeyMode, KeySignature, NamingSystem, Spelling } from '@/core/music';
+import { letterName, signatureAccidentals, spellingName, tonicOf } from '@/core/music';
 import { t } from '@/i18n';
 
 /** Name of the tonic of a key, e.g. `Re`. */
@@ -22,6 +22,24 @@ export function signatureShortName(signature: KeySignature): string {
 export function lastAccidentalName(signature: KeySignature, naming: NamingSystem): string {
   const last = signatureAccidentals(signature).at(-1);
   return last ? spellingName(last, naming) : '';
+}
+
+/** Name of a note to read in a text, where the sign of the double sharp is hard to tell. */
+export function noteName(note: Spelling, naming: NamingSystem): string {
+  if (note.accidental !== 2) return spellingName(note, naming);
+  return t.keyPractice.doubleSharp(letterName(note.letter, naming));
+}
+
+/** Name of a raised note as it is written on the staff: a natural sign is part of it. */
+export function raisedName(note: Spelling, naming: NamingSystem): string {
+  if (note.accidental !== 0) return noteName(note, naming);
+  return t.keyPractice.natural(letterName(note.letter, naming));
+}
+
+/** `Fa♯, Do♯`, or "nessuna alterazione". */
+export function accidentalList(accidentals: readonly Spelling[], naming: NamingSystem): string {
+  if (accidentals.length === 0) return t.keyPractice.none;
+  return accidentals.map((accidental) => spellingName(accidental, naming)).join(', ');
 }
 
 /** How to find the major key of a signature, without naming it. */
