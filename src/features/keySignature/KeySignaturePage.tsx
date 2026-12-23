@@ -15,7 +15,12 @@ import {
 } from '@/core/exercises/keySignature';
 import type { KeySignature } from '@/core/music';
 import { signatureAccidentals } from '@/core/music';
-import { KeyStats, PracticeSettings, PracticeStaff } from '@/features/keyPractice';
+import {
+  KeyStats,
+  PracticeSettings,
+  PracticeStaff,
+  signatureShortName,
+} from '@/features/keyPractice';
 import { PATHS } from '@/features/navigation';
 import type { Settings } from '@/features/settings';
 import { useSettingsStore } from '@/features/settings';
@@ -45,12 +50,6 @@ function marksFor(state: KeySessionState): Partial<Record<KeySignature, KeyMark>
     ...(isKeyRevealed(state) && { [signature]: 'hint' as const }),
     ...(state.result && { [signature]: 'correct' as const }),
   };
-}
-
-/** `2♯`, `3♭` or `0`: the signature without its key, which would be the answer. */
-function shortName(signature: KeySignature): string {
-  if (signature === 0) return '0';
-  return `${Math.abs(signature)}${signature > 0 ? '♯' : '♭'}`;
 }
 
 /** The key-signature exercise: settings, signature, feedback, keys to pick and statistics. */
@@ -119,7 +118,7 @@ export function KeySignaturePage() {
           {
             name: t.keySignature.modes[settings.keyMode],
             items: signaturesInRange(settings.maxSignatureAccidentals).map((item) => ({
-              label: shortName(item),
+              label: signatureShortName(item),
               summary: summarizeKey(progress[item], fastQuestionMs(settings.keyMode)),
             })),
           },

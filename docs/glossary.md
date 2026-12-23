@@ -18,6 +18,7 @@ The UI is in Italian; code and docs use the English terms below.
 | Alterazione                                 | Accidental                       | `Accidental`                                           |
 | Diesis (♯)                                  | Sharp                            | `1`                                                    |
 | Bemolle (♭)                                 | Flat                             | `-1`                                                   |
+| Doppio diesis (𝄪)                           | Double sharp                     | `2`                                                    |
 | Bequadro (♮)                                | Natural                          | `0`                                                    |
 | Ottava                                      | Octave                           | `octave` (scientific pitch notation: Do centrale = C4) |
 | Do centrale                                 | Middle C (C4, MIDI 60)           | —                                                      |
@@ -29,7 +30,10 @@ The UI is in Italian; code and docs use the English terms below.
 | Tonalità                                    | Key                              | `tonicOf(signature, mode)`                             |
 | Modo maggiore / minore                      | Major / minor mode               | `KeyMode`                                              |
 | Tonica                                      | Tonic                            | `tonicOf()`                                            |
-| Sensibile                                   | Leading note                     | —                                                      |
+| Sensibile                                   | Leading note                     | `minorLeadingNote()`                                   |
+| Grado alzato                                | Raised degree                    | `raised`                                               |
+| Alterazione di passaggio                    | Passing accidental               | `'passingNote'`                                        |
+| Battuta                                     | Bar                              | `BarView`, `BarQuestion`                               |
 | Relativa minore / maggiore                  | Relative minor / major           | `'relative'`                                           |
 | Circolo delle quinte                        | Circle of fifths                 | —                                                      |
 | Spartito                                    | Score / sheet music              | —                                                      |

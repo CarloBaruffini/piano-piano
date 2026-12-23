@@ -1,0 +1,18 @@
+.card {
+  composes: card from './KeySignatureView.module.css';
+}
+
+.target {
+  /* Reserve the rendered height (see barHeight) to avoid a layout shift. */
+  min-height: 173px;
+}
+
+@container (width < 480px) {
+  .target {
+    min-height: 140px;
+  }
+}
+
+.target :global(svg) {
+  display: block;
+}

@@ -4,7 +4,12 @@ test('opens each exercise from the home page and comes back', async ({ page }) =
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Piano Piano' })).toBeVisible();
 
-  for (const name of ['Lettura delle note', 'Tonalità', 'Armatura di chiave']) {
+  for (const name of [
+    'Lettura delle note',
+    'Tonalità',
+    'Armatura di chiave',
+    'Maggiore o minore?',
+  ]) {
     await page
       .getByRole('link')
       .filter({ has: page.getByText(name, { exact: true }) })

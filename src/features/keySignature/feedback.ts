@@ -2,18 +2,8 @@ import type { Feedback } from '@/components/FeedbackLine';
 import type { KeySessionState } from '@/core/exercises/keySignature';
 import { currentKeyMode } from '@/core/exercises/keySignature';
 import type { KeySignature, NamingSystem } from '@/core/music';
-import { signatureAccidentals, spellingName } from '@/core/music';
-import { keyName, tonicName } from '@/features/keyPractice';
+import { keyName, lastAccidentalName, majorRule, tonicName } from '@/features/keyPractice';
 import { t } from '@/i18n';
-
-/** How to find the major key of a signature, without naming it. */
-function majorRule(signature: KeySignature, naming: NamingSystem): string {
-  const rules = t.keySignature.majorRule;
-  if (signature === 0) return rules.none;
-  if (signature > 0) return rules.sharps;
-  if (signature === -1) return rules.oneFlat(lastAccidentalName(signature, naming));
-  return rules.flats;
-}
 
 /** Why a signature has its major key, naming it. */
 function majorExplanation(signature: KeySignature, naming: NamingSystem): string {
@@ -23,11 +13,6 @@ function majorExplanation(signature: KeySignature, naming: NamingSystem): string
   if (signature > 0) return explained.sharps(lastAccidentalName(signature, naming), key);
   if (signature === -1) return explained.oneFlat(key);
   return explained.flats(key);
-}
-
-function lastAccidentalName(signature: KeySignature, naming: NamingSystem): string {
-  const last = signatureAccidentals(signature).at(-1);
-  return last ? spellingName(last, naming) : '';
 }
 
 /** The message under the staff: the question, the rule after a mistake, then the explanation. */
@@ -69,11 +54,14 @@ export function feedbackFor(
       }
       const rule = {
         major: majorRule(signature, naming),
-        minor: `${majorRule(signature, naming)} ${texts.minorRule}`,
+        minor: `${majorRule(signature, naming)} ${t.keyPractice.minorRule}`,
         relative:
           asked === 'major' ? majorRule(signature, naming) : texts.minorRuleFrom(majorTonic),
       }[mode];
-      return { text: texts.wrong(keyName(event.picked, asked, naming), rule), tone: 'wrong' };
+      return {
+        text: t.keyPractice.wrong(keyName(event.picked, asked, naming), rule),
+        tone: 'wrong',
+      };
     }
   }
 }

@@ -1,5 +1,6 @@
 import type { SignatureClef } from '@/core/exercises/keyPractice';
 import type { KeyExerciseMode } from '@/core/exercises/keySignature';
+import type { BarMode } from '@/core/exercises/majorOrMinor';
 import type { WritingMode } from '@/core/exercises/signatureWriting';
 import type { Clef, KeyMode, KeySignature, LedgerLines, NamingSystem } from '@/core/music';
 
@@ -30,13 +31,7 @@ export const it = {
       minor: 'Tonalità minori',
     } satisfies Record<KeyMode, string>,
     staffLabel: (clef: Clef, signature: KeySignature) =>
-      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${it.keySignature.accidentalCount(signature)}`,
-    accidentalCount: (signature: KeySignature) => {
-      const count = Math.abs(signature);
-      if (count === 0) return 'nessuna alterazione';
-      if (signature > 0) return `${count} diesis`;
-      return `${count} ${count === 1 ? 'bemolle' : 'bemolli'}`;
-    },
+      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${it.keyPractice.accidentalCount(signature)}`,
     ask: {
       major: 'Qual è la tonalità maggiore?',
       minor: 'Qual è la tonalità minore?',
@@ -45,18 +40,8 @@ export const it = {
     askRelative: (major: string) => `✓ ${major}. E la sua relativa minore?`,
     solved: (keys: string) => `✓ ${keys}`,
     solvedBoth: (major: string, minor: string) => `✓ ${major}, ${minor}`,
-    wrong: (picked: string, rule: string) => `✗ Non è ${picked}. ${rule}`,
-    /** How to find the major key, without giving it away. */
-    majorRule: {
-      none: 'Senza alterazioni la tonalità maggiore usa solo i tasti bianchi.',
-      sharps: 'La tonica maggiore è un semitono sopra l’ultimo diesis.',
-      oneFlat: (flat: string) =>
-        `Con un solo bemolle, il ${flat} è il IV grado della tonalità maggiore.`,
-      flats: 'La tonica maggiore è il penultimo bemolle.',
-    },
-    minorRule: 'La relativa minore è tre semitoni sotto.',
     minorRuleFrom: (majorTonic: string) => `La relativa minore è tre semitoni sotto ${majorTonic}.`,
-    /** The same rules applied to a signature, with the answer. */
+    /** The rules of `keyPractice` applied to a signature, with the answer. */
     majorExplained: {
       none: (key: string) => `Nessuna alterazione: ${key}.`,
       sharps: (last: string, key: string) =>
@@ -81,6 +66,22 @@ export const it = {
     /** Name of a key from its tonic, e.g. "Re maggiore". */
     keyName: (tonic: string, mode: KeyMode) =>
       `${tonic} ${mode === 'major' ? 'maggiore' : 'minore'}`,
+    accidentalCount: (signature: KeySignature) => {
+      const count = Math.abs(signature);
+      if (count === 0) return 'nessuna alterazione';
+      if (signature > 0) return `${count} diesis`;
+      return `${count} ${count === 1 ? 'bemolle' : 'bemolli'}`;
+    },
+    wrong: (picked: string, rule: string) => `✗ Non è ${picked}. ${rule}`,
+    /** How to find the major key, without giving it away. */
+    majorRule: {
+      none: 'Senza alterazioni la tonalità maggiore usa solo i tasti bianchi.',
+      sharps: 'La tonica maggiore è un semitono sopra l’ultimo diesis.',
+      oneFlat: (flat: string) =>
+        `Con un solo bemolle, il ${flat} è il IV grado della tonalità maggiore.`,
+      flats: 'La tonica maggiore è il penultimo bemolle.',
+    },
+    minorRule: 'La relativa minore è tre semitoni sotto.',
     stats: {
       legend: 'Ultime 5 risposte: tempo medio e risposte giuste al primo colpo.',
       automatic: '✓ = automatica: sempre giusta e veloce.',
@@ -127,6 +128,53 @@ export const it = {
     revealedMinor: (key: string, relative: string, accidentals: string) =>
       `${key} ha l’armatura di ${relative}: ${accidentals}.`,
     stats: 'Statistiche per tonalità',
+    statGroups: { major: 'Maggiori', minor: 'Minori' } satisfies Record<KeyMode, string>,
+  },
+  majorOrMinor: {
+    title: 'Maggiore o minore?',
+    subtitle: 'In che tonalità è la battuta?',
+    description: 'Distingui una tonalità dalla sua relativa leggendo una battuta.',
+    modes: {
+      accidentals: 'Con alterazioni',
+      natural: 'Senza',
+      mixed: 'Miste',
+    } satisfies Record<BarMode, string>,
+    key: 'Tonalità',
+    tonic: 'Tonica',
+    mode: 'Modo',
+    modeNames: { major: 'Maggiore', minor: 'Minore' } satisfies Record<KeyMode, string>,
+    staffLabel: (clef: Clef, signature: KeySignature, notes: string) =>
+      `Pentagramma in chiave di ${it.settings.clefs[clef].toLowerCase()}, ${it.keyPractice.accidentalCount(signature)}, note: ${notes}`,
+    ask: 'Scegli la tonica e il modo.',
+    /** After naming the relative key: where to look, without saying what is there. */
+    wrongMode: {
+      leadingNote:
+        '✗ L’armatura è quella, il modo no. C’è la sensibile della minore, cioè il VII grado alzato che sale alla tonica?',
+      frame:
+        '✗ L’armatura è quella, il modo no. Senza alterazioni conta la nota su cui la battuta inizia e finisce.',
+    },
+    solved: (key: string, proof: string) => `✓ ${key}: ${proof}`,
+    revealed: (key: string, relative: string, proof: string) =>
+      `È ${key}, non ${relative}: ${proof}`,
+    /** What in the bar shows its key. */
+    proof: {
+      leadingNote: (note: string, tonic: string) => `il ${note} è la sensibile e sale a ${tonic}.`,
+      melodic: (sixth: string, seventh: string, tonic: string) =>
+        `${sixth} e ${seventh} sono il VI e il VII grado alzati e salgono a ${tonic}.`,
+      passingNote: (note: string, leadingNote: string, minor: string) =>
+        `il ${note} è di passaggio, la sensibile di ${minor} sarebbe ${leadingNote}.`,
+      noLeadingNote: (leadingNote: string, minor: string) =>
+        `manca il ${leadingNote}, la sensibile di ${minor}.`,
+      frameMajor: (leadingNote: string, tonic: string) =>
+        `manca il ${leadingNote}, e la battuta inizia e finisce su ${tonic}.`,
+      frameMinor: (tonic: string) => `la battuta inizia e finisce su ${tonic}.`,
+    },
+    /** Raised notes that a name alone would not make clear, from the name of their letter. */
+    raised: {
+      natural: (letter: string) => `${letter}♮`,
+      doubleSharp: (letter: string) => `${letter} doppio diesis`,
+    },
+    stats: 'Statistiche per armatura',
     statGroups: { major: 'Maggiori', minor: 'Minori' } satisfies Record<KeyMode, string>,
   },
   settings: {

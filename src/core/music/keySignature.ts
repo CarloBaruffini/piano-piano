@@ -42,3 +42,17 @@ export function signatureAccidentals(signature: KeySignature): readonly Spelling
     spellingOnLineOfFifths(signature > 0 ? 6 + index : -2 - index),
   );
 }
+
+/** The accidental that a signature puts on a letter: with two sharps, 1 for F and C, 0 for the others. */
+export function accidentalInSignature(signature: KeySignature, letter: Letter): Accidental {
+  return signatureAccidentals(signature).find((entry) => entry.letter === letter)?.accidental ?? 0;
+}
+
+/**
+ * The leading note of the minor key of a signature: its seventh degree raised by a semitone, as in
+ * the harmonic and the ascending melodic scale (D♯ for E minor). The signature never includes it.
+ */
+export function minorLeadingNote(signature: KeySignature): Spelling {
+  // Five fifths above the minor tonic, like every leading note.
+  return spellingOnLineOfFifths(signature + 8);
+}

@@ -1,0 +1,1 @@
+export { MajorOrMinorPage } from './MajorOrMinorPage';

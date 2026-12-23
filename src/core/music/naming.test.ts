@@ -12,6 +12,7 @@ describe('pitchName', () => {
   it('appends the accidental symbol', () => {
     expect(pitchName(parsePitch('F#3'), 'solfege')).toBe('Fa♯');
     expect(pitchName(parsePitch('Bb3'), 'letter')).toBe('B♭');
+    expect(pitchName(parsePitch('F##3'), 'solfege')).toBe('Fa𝄪');
   });
 });
 

@@ -1,8 +1,11 @@
 /** Note letter as an index: C = 0, D = 1, E = 2, F = 3, G = 4, A = 5, B = 6. */
 export type Letter = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-/** Written accidental: -1 = flat (♭), 0 = natural, 1 = sharp (♯). */
-export type Accidental = -1 | 0 | 1;
+/**
+ * Written accidental: -1 = flat (♭), 0 = natural, 1 = sharp (♯), 2 = double sharp (𝄪), which only
+ * minor keys with five or more sharps need, for their raised degrees.
+ */
+export type Accidental = -1 | 0 | 1 | 2;
 
 /** Pitch class: the note regardless of octave, 0 = C … 11 = B. */
 export type PitchClass = number;
@@ -121,9 +124,11 @@ export function isSameSpelling(a: Spelling, b: Spelling): boolean {
 
 const LETTER_CHARS = 'CDEFGAB';
 
-/** Formats a spelling with ASCII accidentals: `C`, `F#`, `Bb`. */
+const ASCII_ACCIDENTALS: Record<Accidental, string> = { [-1]: 'b', 0: '', 1: '#', 2: '##' };
+
+/** Formats a spelling with ASCII accidentals: `C`, `F#`, `Bb`, `F##`. */
 export function formatSpelling({ letter, accidental }: Spelling): string {
-  return LETTER_CHARS.charAt(letter) + (accidental === 1 ? '#' : accidental === -1 ? 'b' : '');
+  return LETTER_CHARS.charAt(letter) + ASCII_ACCIDENTALS[accidental];
 }
 
 /**
@@ -134,14 +139,14 @@ export function formatPitch(pitch: Pitch): string {
   return `${formatSpelling(pitch)}${pitch.octave}`;
 }
 
-/** Parses {@link formatPitch} notation (`C4`, `F#5`, `Bb3`). Throws on invalid input. */
+/** Parses {@link formatPitch} notation (`C4`, `F#5`, `Bb3`, `F##4`). Throws on invalid input. */
 export function parsePitch(text: string): Pitch {
-  const match = /^([A-G])([#b]?)(-?\d+)$/.exec(text.trim());
+  const match = /^([A-G])(##|[#b]?)(-?\d+)$/.exec(text.trim());
   if (!match) throw new Error(`Invalid pitch: "${text}"`);
-  const [, letterChar = '', accidentalChar, octave = ''] = match;
+  const [, letterChar = '', accidentalChars, octave = ''] = match;
   return {
     letter: LETTER_CHARS.indexOf(letterChar) as Letter,
-    accidental: accidentalChar === '#' ? 1 : accidentalChar === 'b' ? -1 : 0,
+    accidental: accidentalChars === 'b' ? -1 : ((accidentalChars?.length ?? 0) as Accidental),
     octave: Number(octave),
   };
 }

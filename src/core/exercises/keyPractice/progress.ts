@@ -20,7 +20,7 @@ export const FAST_ANSWER_MS = 3_000;
 /** Response times are capped at this many times the fast time, so a break does not count. */
 export const MAX_SLOWNESS = 5;
 
-/** Results needed before a key can be called automatic. */
+/** Results needed before a key can be called automatic, unless the exercise asks for more. */
 const MIN_RESULTS_FOR_AUTOMATIC = 3;
 
 /** `new`: never answered. `automatic`: always right and fast lately. `learning`: anything else. */
@@ -54,10 +54,14 @@ export function withResult(
   };
 }
 
-/** Accuracy, speed and level of a key from its recent results. */
+/**
+ * Accuracy, speed and level of a key from its recent results. `minResultsForAutomatic` is higher
+ * for exercises where the right answer can be a lucky guess.
+ */
 export function summarizeKey(
   results: readonly KeyResult[] | undefined,
   fastMs: number,
+  minResultsForAutomatic = MIN_RESULTS_FOR_AUTOMATIC,
 ): KeySummary {
   if (!results || results.length === 0) return { accuracy: null, averageMs: null, level: 'new' };
   const right = results.filter((result) => result.firstTry);
@@ -65,7 +69,7 @@ export function summarizeKey(
   const averageMs =
     right.length === 0 ? null : right.reduce((sum, result) => sum + result.ms, 0) / right.length;
   const automatic =
-    results.length >= MIN_RESULTS_FOR_AUTOMATIC &&
+    results.length >= minResultsForAutomatic &&
     accuracy === 1 &&
     averageMs !== null &&
     averageMs <= fastMs;

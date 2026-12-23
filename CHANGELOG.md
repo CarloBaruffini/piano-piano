@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - New exercise "Tonalità": recognise the major key, the relative minor or both from the key signature.
   Signatures that are missed or slow come up more often, and mistakes are explained.
 - New exercise "Armatura di chiave": from a major or minor key, write its accidentals in order.
+- New exercise "Maggiore o minore?": name the key of a bar of music, telling a major key from its relative
+  minor by its raised degrees or by the note it starts and ends on.
 - Microphone input: answer by playing a real instrument (digital piano, guitar, strings…);
   the app shows what it hears and stays silent while listening.
 - Installable app (PWA) that works offline after the first visit.

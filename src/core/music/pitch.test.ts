@@ -16,13 +16,14 @@ import {
 } from './pitch';
 
 describe('parsePitch / formatPitch', () => {
-  it.each(['C4', 'F#5', 'Bb3', 'G-1', 'A0'])('round-trips %s', (text) => {
+  it.each(['C4', 'F#5', 'Bb3', 'F##4', 'G-1', 'A0'])('round-trips %s', (text) => {
     expect(formatPitch(parsePitch(text))).toBe(text);
   });
 
   it('rejects invalid input', () => {
     expect(() => parsePitch('H2')).toThrow();
     expect(() => parsePitch('C')).toThrow();
+    expect(() => parsePitch('Cbb4')).toThrow();
   });
 });
 
@@ -32,6 +33,7 @@ describe('midiNumber', () => {
     ['A4', 69],
     ['C#4', 61],
     ['Db4', 61],
+    ['F##4', 67],
     ['B3', 59],
     ['A0', 21],
     ['C8', 108],

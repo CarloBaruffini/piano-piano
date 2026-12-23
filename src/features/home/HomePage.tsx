@@ -11,6 +11,7 @@ const EXERCISES = [
   { path: PATHS.noteReading, symbol: '♪', text: t.noteReading },
   { path: PATHS.keySignature, symbol: '♯♭', text: t.keySignature },
   { path: PATHS.signatureWriting, symbol: '♯♯', text: t.signatureWriting },
+  { path: PATHS.majorOrMinor, symbol: '♪♯', text: t.majorOrMinor },
 ] as const;
 
 /** The first screen: one card per exercise. */
